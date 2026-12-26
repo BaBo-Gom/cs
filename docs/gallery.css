@@ -1,0 +1,28 @@
+#music{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;background:#10264bf5;color:#fff;border:1px solid #ffffff40;box-shadow:0 4px 18px #04122c30;border-radius:30px;padding:0 14px;z-index:4}
+#music button{display:flex;align-items:center;gap:8px;font-size:13px;min-height:42px}
+#music input{width:68px;height:30px;accent-color:#80dcff;cursor:pointer;margin:0}
+#music i{display:flex;height:16px;gap:2px;align-items:center}
+#music b{display:block;width:2px;height:5px;background:currentColor;border-radius:2px}
+#music button[aria-pressed=true] b{animation:pulse .85s infinite alternate ease-in-out}
+#music b:nth-child(2){height:15px;animation-delay:-.55s!important}
+#music b:nth-child(3){height:10px;animation-delay:-.32s!important}
+#music b:nth-child(4){animation-delay:-.73s!important}
+@keyframes pulse{from{transform:scaleY(.4)}to{transform:scaleY(1.2)}}
+body[data-world=origin] #music{background:#31141df5;border-color:#b46477}
+body[data-world=origin] #music input{accent-color:#ff96a7}
+body:has(#stage[open]) #music{visibility:hidden}
+footer,.vault{padding-bottom:78px}
+article .switch{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:9px 0 19px}
+article .switch button{font-size:14px;white-space:nowrap;padding:10px 0;margin:0}
+article .enlarge{display:block;position:relative;width:100%;margin:0;cursor:zoom-in}
+article .enlarge:hover{opacity:1}
+.enlarge span{position:absolute;right:9px;bottom:9px;color:#fff;background:#0d1728aa;border-radius:9px;padding:5px 8px;font-size:12px}
+#viewer{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;background:#060914f7;color:white}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:16px}
+#viewer img{width:100%;height:100%;object-fit:contain;border-radius:0;min-height:0}
+#viewer div{display:flex;align-items:center;justify-content:center;gap:20px}
+#viewer button{font-size:25px;width:44px;height:44px;border-radius:50%;background:#fff2}
+#viewer .exit{justify-self:end}
+#viewer output{min-width:145px;text-align:center;font-size:15px}
+@media(max-width:590px){article .switch{grid-template-columns:repeat(3,1fr)}#music{right:10px;bottom:calc(9px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#music b{animation:none!important}}

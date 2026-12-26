@@ -1,0 +1,58 @@
+@media(min-width:901px) and (max-width:1150px){nav{gap:20px;font-size:15px}}
+#world{border-bottom:1px solid #dce5f4}
+.worldLead{max-width:765px;font-size:17px}
+.eras{display:grid;grid-template-columns:1fr 1.05fr;gap:6%;align-items:center;margin:38px 0 56px}
+.eraList{position:relative;padding-left:26px}
+.eraList:before{content:"";position:absolute;left:5px;top:32px;bottom:32px;width:1px;background:#b4c7e9}
+.eraList details{border:0;padding:0;position:relative}
+.eraList summary{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:4px;list-style:none;padding:19px 0;line-height:1.5;letter-spacing:-.04em}
+.eraList summary::-webkit-details-marker{display:none}
+.eraList summary:before{content:"";position:absolute;left:-26px;top:27px;width:8px;height:8px;border:2px solid #a4b5d3;background:white;border-radius:50%}
+.eraList summary:after{content:"＋";color:#8294b5;font-weight:400}
+.eraList summary :is(time,span){font:700 14px system-ui;color:#596b8a;letter-spacing:0}
+.eraList [open] summary,.eraList [open] summary :is(time,span){color:#2057cc}
+.eraList [open] summary:before{border-color:#225ee5;background:#225ee5;box-shadow:0 0 0 5px #e5eeff}
+.eraList [open] summary:after{content:"✦";color:#2960ce}
+.eraList p{margin:-6px 5% 10px 96px;font-size:15px}
+.eraFrame{margin:0;border-radius:18px;overflow:hidden;position:relative;background:#091934;aspect-ratio:1.62}
+.eraFrame img{height:100%;border-radius:0}
+.eraFrame figcaption{position:absolute;bottom:15px;right:16px;border-radius:20px;color:white;background:#051433c9;font:600 12px monospace;padding:8px 13px}
+.phaseBox{padding:clamp(22px,4vw,52px);background:linear-gradient(116deg,#0d2148,#173975);color:#fff;border-radius:22px}
+.phaseBox .eyebrow{color:#94defe}.phaseBox .eyebrow:before{background:#94defe}
+.phaseBox h3{margin:12px 0 6px;font-size:clamp(22px,2.1vw,31px);letter-spacing:-.04em}
+.phaseBox p{color:#dce9ff;margin:0;line-height:1.75;font-size:15px}
+.phases{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:phase;gap:0;margin:32px 0;padding:0}
+.phases li{position:relative;counter-increment:phase;padding:22px 20px 0 0;border-top:1px solid #7193c6}
+.phases li:before{content:"";width:10px;height:10px;background:#9de9ff;position:absolute;top:-5px;left:0;transform:rotate(45deg);box-shadow:0 0 12px #5ec9ff}
+.phases li:last-child:before{background:#ffdc76}
+.phases b{display:block;font-size:21px;margin-bottom:9px}
+.phases b:before{content:"0" counter(phase);font:14px monospace;margin-right:10px;color:#9de9ff}
+.phaseNote{border-top:1px solid #ffffff38;padding-top:22px}
+.phaseNote b{color:#ffdf83;margin-right:10px}
+.manifest{padding:64px 0 35px}
+.redLine{display:flex;align-items:center;gap:20px;color:#ff9e9e;justify-content:center}
+.redLine:before,.redLine:after{content:"";height:1px;background:#733747;width:23%}
+.manifest blockquote{font:clamp(22px,3vw,36px)/1.65 Batang,serif;margin:30px 0 50px}
+.manifest cite{display:block;font:14px system-ui;letter-spacing:.45em;color:#ef9299;margin-top:14px}
+.beliefs{display:grid;grid-template-columns:1fr 1fr;gap:7%;text-align:left;max-width:980px;margin:auto}
+.beliefs>div{border-top:1px solid #924853;padding-top:25px}
+.beliefs span{font-size:13px;letter-spacing:.12em;color:#ec9ca7}
+.beliefs h2{font:600 clamp(21px,2vw,28px) Batang,serif;margin:15px 0 20px}
+.beliefs p{color:#dfcbd0;line-height:1.95;margin:12px 0}
+@media(max-width:900px){
+ .eras,.beliefs{grid-template-columns:1fr;gap:24px}
+ .eraFrame{grid-row:1;aspect-ratio:2}
+ .phases{grid-template-columns:1fr 1fr;row-gap:30px}
+}
+@media(max-width:610px){
+ .worldLead{font-size:15px}.eras{margin:22px 0 30px;gap:8px}
+ .eraList summary{grid-template-columns:72px 1fr auto;font-size:16px}
+ .eraList summary :is(time,span){font-size:12px}.eraList p{margin-left:0}
+ .phases{display:block;margin:24px 0 22px 5px}
+ .phases li{border-top:0;border-left:1px solid #7193c6;padding:0 0 21px 18px}
+ .phases li:last-child{border-color:transparent;padding-bottom:0}
+ .phases li:before{top:8px;left:-5px}
+ .phases b{font-size:18px;margin-bottom:4px}
+ .manifest{padding-top:40px}.beliefs p{font-size:15px}
+}
+.historyTitle{font-size:21px;letter-spacing:-.04em;margin:34px 0 0}.eras{margin-top:14px}

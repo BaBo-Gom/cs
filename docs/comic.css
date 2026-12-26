@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{margin:0;background:#080a10;color:#f0f6ff;font-family:Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
+button,a{color:inherit;font:inherit;border:none;background:none;text-decoration:none;cursor:pointer}
+header{position:sticky;top:0;background:#080c15f5;z-index:2}
+.tools{display:flex;align-items:center;justify-content:space-between;height:64px;width:min(94%,1040px);margin:auto;font-weight:600;font-size:15px}
+.episode{font-size:14px;letter-spacing:.08em;color:#b4c7df}
+#music{position:static;box-shadow:none;background:#17243b}
+#music button{border:0;padding:0}
+.meter{height:3px;background:#212939}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#59caff,#a884ff,#ffe1a5);transform-origin:left;transform:scaleX(0)}
+main{width:min(100%,760px);margin:auto;background:#07080d}
+.title,.end{text-align:center;padding:clamp(54px,10vh,110px) 14px;background:radial-gradient(ellipse at 50% 30%,#153565,#07080d 68%)}
+.title img{display:block;width:86px;margin:0 auto 30px;filter:drop-shadow(0 0 24px #83ceff80)}
+small{font:12px Georgia;letter-spacing:.32em;color:#a8defe}
+h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.07em;margin:11px 0}
+p{color:#bccce7;margin:8px 0 34px}
+section a,section button{display:inline-block;margin:5px;padding:13px 18px;border-radius:26px;border:1px solid #7393c469;font-size:14px;font-weight:650}
+section button,.end a:first-of-type{background:#eff6ff;color:#102b51}
+[hidden]{display:none}
+#panels{scroll-margin-top:67px}
+#panels img{display:block;width:100%;height:auto}
+.end{background:radial-gradient(ellipse at 50% 72%,#27131f,#07080d 72%)}
+@media(max-width:590px){.episode{display:none}.tools{height:56px}#panels{scroll-margin-top:59px}}
+.openingQuestion{margin:0;text-align:center;color:#c8cbd8;font-size:clamp(16px,3.2vw,24px);padding:clamp(60px,14vw,130px) 0 30px;background:#07080d}

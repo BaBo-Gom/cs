@@ -1,0 +1,36 @@
+header{position:sticky;top:0;background:#fff;box-shadow:0 1px 0 #1e3b6320;z-index:9}
+html{scroll-padding-top:80px}
+header .bar{width:min(94%,1420px);gap:14px}
+header nav{gap:clamp(14px,1.85vw,34px);font-size:15px}
+#music{position:static;flex-shrink:0;box-shadow:none;letter-spacing:0}
+footer{padding-bottom:0}
+.vault{padding-top:0}
+.vaultNav{position:sticky;top:0;z-index:4;padding:16px 0;background:#100c10f5}
+#origin{overflow:clip}
+.episodeLink{display:inline-block;margin:12px 0 0 18px;font-weight:700;color:#174cce;font-size:15px}
+.eraFrame.fullArt{isolation:isolate;aspect-ratio:1050/718}
+.eraFrame.fullArt:before{content:"";position:absolute;inset:-20px;background:var(--photo) center 44%/cover;filter:blur(18px) brightness(.58);z-index:-1}
+.eraFrame.fullArt img{object-fit:contain}
+.eraFrame.fullArt:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10192d45,transparent 29% 71%,#10192d45);pointer-events:none}
+.hero.storySlide{background:linear-gradient(115deg,#071937,#16366b);overflow:hidden;isolation:isolate}
+.hero.storySlide:after{content:"";position:absolute;inset:0 0 0 auto;width:min(72%,1216px);z-index:-2;background:var(--art) center 12%/cover;mask-image:linear-gradient(90deg,transparent,#000 33%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 33%)}
+.hero.storySlide:before{z-index:-1;background:linear-gradient(90deg,#081c3c88,#071f4622 70%,transparent)}
+@media(min-width:1700px){.hero.storySlide:after{right:calc(50% - 850px);mask-image:linear-gradient(90deg,transparent,#000 30% 85%,transparent)}}
+@media(min-width:901px) and (max-width:1080px){header nav{font-size:13px;gap:12px}header .brand{font-size:22px}header .id{font-size:13px;padding:11px}#music input{width:48px}}
+@media(max-width:900px){header .bar{gap:10px}header #menu{margin:0}header nav.open{gap:16px;box-shadow:0 15px 24px #00163325}.vaultNav span{display:none}}
+@media(max-width:650px){
+ html{scroll-padding-top:66px}
+ header .brand{font-size:19px}header .brand i{width:25px;height:23px}
+ header .bar{gap:7px}
+ header .id{font-size:12px;padding:9px 8px}
+ header #music{padding:0 8px;gap:4px}
+ header #music span{display:none}
+ header #music button{padding:0 5px;min-height:36px}
+ header #music input{width:54px}
+ .hero.storySlide:after{width:100%;background-position:center top;background-size:cover;height:76%;mask-image:linear-gradient(#000 40%,transparent);-webkit-mask-image:linear-gradient(#000 40%,transparent)}
+ .hero.storySlide:before{background:linear-gradient(0deg,#071936 7%,#081c3bc9 39%,transparent 74%)}
+ .vaultNav{padding:10px 0}.episodeLink{margin-left:10px;font-size:14px}
+ .eraFrame.fullArt{aspect-ratio:1050/718}
+}
+@media(max-width:370px){header .brand i{display:none}header #music input{width:43px}.vaultNav #music input{width:46px}.vaultNav #music{padding:0 9px}}
+#music input[type="range"]{padding:0;border:0;min-width:0;touch-action:pan-y}
