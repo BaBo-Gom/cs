@@ -1,0 +1,1456 @@
+const $=s=>document.querySelector(s), modal=$('dialog');
+function show(html){$('article').onpaste=null;$('article').oninput=null;$('article').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+$('nav').onclick=()=>$('nav').classList.remove('open');
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const banners=[
+['hero','결점을 가능성으로,<br>가능성을 <em>미래로.</em>','나의 콤플렉스가 초능력이 된다면?'],
+['people/윤세아20','떨리는 두 손이<br><em>세상을 흔든다.</em>','윤세아의 손떨림은 진동을 다루는 힘이 됐습니다.'],
+['people/차유경20','길을 잃은 날,<br><em>길을 여는 힘.</em>','방향치인 차유경은 오늘도 누군가의 길을 엽니다.']];
+let idx=0;
+function slide(i){idx=(i+3)%3;let [art,title,sub]=banners[idx];$('.hero').classList.toggle('storySlide',idx>0);$('.hero').style.setProperty('--art','url(images/'+art+'.webp)');$('h1').innerHTML=title;$('#sub').textContent=sub;$('#dots').innerHTML=banners.map((_,j)=>`<button class="${idx===j?'on':''}" aria-label="배너 ${j+1}" onclick="slide(${j})"></button>`).join('')}
+slide(0)
+const people=`윤세아|19|1학년 · B급 퀘이크|손떨림|진동조작|손끝으로 진동을 증폭하거나 억제한다. 출력은 S급에 근접하지만 무리하면 손에 경련이 온다.
+김태오|20|1학년 · F급|작은 키|자이언트|최대 5m까지 커지고 힘도 세진다. 원래 크기로 돌아오면 허기와 피로가 몰려온다.
+아사히나 미오|19|1학년 · F급|희미한 존재감|미싱|타인이 자신을 인식하지 못하게 한다. 불안할 때는 원치 않아도 발동한다.
+박건우|20|1학년 · F급|음치|디스토션|목소리를 음파 무기로 바꾼다. 과용하면 귀가 울리거나 목소리를 잃는다.
+리샤오란|20|1학년 · F급|우유부단함|브랜치|선택에 따라 달라지는 몇 초 뒤의 미래를 본다. 여러 갈래를 살피다 보면 두통과 혼란이 찾아온다.
+노아 리드|19|1학년 · F급|건망증|포겟미|손이 닿은 상대의 최근 기억을 잠시 지운다. 자기 기억도 일부 사라진다.
+서이현|21|2학년 · F급|외모 열등감|미러|자신의 외형을 바꾼다. 오래 유지할수록 본래 얼굴이 헷갈린다.
+강민재|21|2학년 · F급|평범함|카피캣|접촉한 상대의 능력 하나를 10분간 복제한다. 부작용도 고스란히 따라온다.
+소피아 로시|22|2학년 · F급|많은 눈물|크라이베이비|눈물을 흘릴수록 더 넓은 범위의 수분을 조작한다. 무리하면 탈수 증상이 온다.
+정하린|22|3학년 · A급 이지스|겁이 많음|이지스|육각 방벽을 만들어 이동시킨다. 방벽이 깨지면 충격이 전해진다. 학생회장도 벌레 앞에서는 속수무책이다.
+이준혁|23|3학년 · F급|악필|스크립트|직접 쓴 명사를 실체화한다. 글씨가 흐트러지면 엉뚱한 물건이 튀어나온다.
+카이 베르너|23|3학년 · F급|무시당하는 것|오더|목소리로 행동을 강제한다. 상대가 저항하면 두통과 성대 손상이 따른다.
+한도윤|34|담임 · 히어로 윤리|남에게 짐이 되는 것|부담전가|충격과 하중을 옮기거나 분산한다. 한계를 넘으면 피해가 한곳에 집중된다. 전 A급 히어로이자 커피 애호가.
+미나세 린|29|전투 · 전 S급|통증에 민감함|리코일|충격을 흡수해 되쏜다. 통증은 그대로 느낀다. 대련은 즐겨도 주사와 치과는 무섭다.
+엘리엇 모로|38|능력 제어 · 연구|통제 불능|이퀄라이저|능력자들의 출력을 평준화한다. 출력 차이가 클수록 신경에 큰 부담이 간다.
+백서하|31|상담 · 보건|과잉 공감|이모션 스펙트럼|감정을 눈으로 보고 완화한다. 상대의 감정 일부가 자신에게 옮겨온다.
+차유경|27|S급 패스파인더|방향치|이정표|가 본 곳 사이에 공간 통로를 연다. 과용하면 공간 감각이 마비된다. 현장 구조 실습 담당.
+레온 바이스|30|A급 스포트라이트|시선 공포|스포트라이트|타인의 관심을 빛으로 바꿔 무기를 만든다. 관심이 부담스러워지면 제어력이 떨어진다. 진압 실습 담당.
+유시헌|33|S급 원점 · 수장|무가치함|낙인|간파한 상대의 콤플렉스를 실체화한다. 무리하면 자신의 결점까지 모습을 드러낸다.
+쿠로사키 렌카|26|A급 카타스트로피|손떨림|붕괴|진동을 정밀하게 증폭하고 억제한다. 과용하면 경련과 운동 장애가 온다.
+루카스 그레이|29|A급 레플리카|평범함|컬렉터|접촉한 상대의 능력을 세 개까지 저장하고 두 개를 동시에 쓴다. 부작용까지 복제된다.
+신무영|25|B급 노바디|희미한 존재감|에레이저|자신과 손이 닿은 대상을 타인의 인식에서 지운다. 무리하면 해제가 어렵다.
+발렌티나 로하스|24|B급 슬립|손바닥 다한증|제로 프릭션|접촉면의 마찰력을 바꾼다. 과용하면 자신도 발을 헛디딜 수 있다.
+릴리아 볼코바|21|B급 퍼펫|친구가 없다는 것|돌하우스|무생물에 움직임을 부여한다. 조종하는 수가 늘면 정신이 지친다. 토끼 인형 모모와 대화한다.`.split('\n').map(s=>s.split('|'))
+function pic(n,cut='01'){
+ return 'images/people/'+n.replaceAll(' ','')+cut+'.webp'
+}
+function cards(a,b){return people.slice(a,b).map(([n,,r],i)=>`<button onclick="profile(${i+a})"><img loading="lazy" alt="" src="${pic(n)}"><strong>${n}</strong><small>${r}</small></button>`).join('')}
+function filter(k){$('#filters').innerHTML=['학생','교수진','현역 히어로'].map((n,i)=>`<button class="${i===k?'on':''}" onclick="filter(${i})">${n}</button>`).join('');$('#cards').innerHTML=cards(...[[0,12],[12,16],[16,18]][k])}
+filter(0)
+function profile(i){
+ modal.classList.toggle('underground',i>=18)
+ const [n,age,r,c,p,d]=people[i]
+ const cuts=[['기본',undefined],['웃음','02'],['분노','03'],['슬픔','05'],['당황','04'],['능력 사용','20']];
+ show(`<button class="enlarge" aria-label="이미지 확대"><img class="scene" src="${pic(n)}" alt="${n} 기본 모습"><span>⤢ 확대</span></button>
+ <div class="switch" role="group" aria-label="인물 이미지">
+ ${cuts.map(([name],j)=>`<button aria-pressed="${j===0}">${name}</button>`).join('')}</div>
+ <div class="eyebrow">${r}</div><h2>${n} · ${age}세</h2>
+ <div class="complex">콤플렉스　${c}</div><strong>✦ ${p}</strong><p>${d}</p>`+
+ (i>=18?'<button class="id" onclick="modal.close()">명단으로</button>':i<12?`<button class="id" onclick="student(null,${i})">학생증 보기</button>`:''))
+ const scene=$('.scene'),buttons=[...document.querySelectorAll('.switch button')],viewer=$('#viewer'),large=viewer.querySelector('img');
+ let active=0;
+ function select(k){
+  active=(k+cuts.length)%cuts.length;
+  const [name,cut]=cuts[active];
+  scene.src=pic(n,cut);scene.alt=n+' '+name;
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)));
+  if(viewer.open){
+   large.src=scene.src;large.alt=scene.alt;
+   viewer.querySelector('output').textContent=n+' · '+name
+  }
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>select(j));
+ $('.enlarge').onclick=()=>{viewer.showModal();select(active)};
+ viewer.querySelector('.exit').onclick=()=>viewer.close();
+ viewer.querySelector('.left').onclick=()=>select(active-1);
+ viewer.querySelector('.right').onclick=()=>select(active+1);
+ viewer.onkeydown=e=>{
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1))}
+ };
+ let x,y;
+ large.ontouchstart=e=>{x=e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY};
+ large.ontouchend=e=>{
+  const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+  if(x!=null&&!e.touches.length&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)select(active+(dx<0?1:-1))
+ };
+}
+const places=[['hall','본관','강의실과 교수실, 학생회실이 모여 있다. 공강에는 중앙도서관에서 선배들의 히어로 활동 기록을 찾아볼 수 있다.'],['arena','배틀 아레나','공식 대련과 토너먼트가 열리는 경기장. 실전훈련구역에서는 가상도시를 무대로 구조 훈련을 한다.'],['lab','능력연구동','능력 출력을 측정하고 제어법을 연구한다. 보조 장비는 장비공방에서 제작하고 부작용은 메디컬센터에서 치료한다.'],['dorm','기숙사','개인실과 공용 주방, 라운지가 있다. 야식 냄새를 따라가다 보면 다른 학년 선배와 마주치기도 한다.'],['street','프리즘 상가거리','정문 앞 번화가. 수업이 끝나면 카페와 식당에 학생들이 모인다. 도심에는 히어로 관리국과 현장 실습을 맡는 에이전시가 있다.'],['plaza','중앙광장','분수대와 조형물을 중심으로 축제가 열린다. 학생회관에는 동아리실과 오락실이 있고 옥상정원에서는 도심이 내려다보인다.']]
+$('#places').innerHTML=places.map(([img,n],i)=>`<button onclick="place(${i})"><img loading="lazy" src="images/${img}.webp" alt=""><strong>${n} ↗</strong></button>`).join('')
+function place(i){let [f,n,d]=places[i];show(`<img src="images/${f}.webp" alt=""><h2>${n}</h2><p>${d}</p>`)}
+function rules(){show('<h2>능력과 등급</h2><strong>히어로 자격</strong><p>F 후보생 · E 수습 · D 초급 · C 정규 · B 상급 · A 최상급 · S 특급<br>활용도, 제어력, 실적, 윤리의식을 종합해 평가하며 재학생도 현역으로 활동할 수 있다.</p><strong>빌런 위험도</strong><p>F 미미 · E 경계 · D 주의 · C 위험 · B 고위험 · A 재난 · S 재앙<br>능력과 범죄 이력, 예상 피해 규모로 평가한다.</p><strong>능력 분류</strong><p>신체 · 방출 · 조작 · 정신 · 감응 · 구현 · 간섭 · 특수. 복수 분류도 가능하다.</p><strong>잠재 → 발현 → 제어 → 숙련</strong><p>어느 단계에서든 진화, 폭주, 공명, 변질, 소실이 일어날 수 있다. 같은 능력도 스스로를 바라보는 방식에 따라 달라진다.</p>')}
+const types=['신체','방출','조작','정신','감응','구현','간섭','특수']
+const worries=['작은 일에도 깜짝 놀라는 것','하고 싶은 말을 삼키는 버릇','미리 걱정하는 습관','사람들 사이에서 잊히는 것','남들보다 한발 늦는 것','끝난 실수를 자꾸 곱씹는 것']
+// Each answer pairs one ability type and one underlying worry.
+const questions=`입학식 날, 모르는 사람들 틈에서 단체 사진을 찍었다. 사진을 받자마자 뭘 볼까?
+00 플래시에 놀라서 또 눈을 감았나?
+33 뒤에 선 나를 다들 알아볼까?
+45 혹시 나 때문에 다시 찍어야 할까?
+21 자리 바꿔 달란 말을 못 했는데 구도가 괜찮나?
+기숙사 첫날 밤, 옆방에서 쿵 소리가 났다.
+42 어디서 난 소리지? 한 번 더 들릴까 귀를 기울인다.
+10 놀라서 나도 모르게 비명을 지른다.
+54 다들 나가기 전에 손전등부터 챙긴다.
+61 문을 두드릴 용기가 안 나서 문틈으로 쪽지를 민다.
+첫 조별 실습이 끝났다. 가장 오래 마음에 남는 건?
+15 내 신호가 너무 작아서 작전이 꼬인 순간
+04 다른 애들이 먼저 결승선을 넘던 뒷모습
+52 혹시 필요할까 봐 잔뜩 챙긴 장비의 무게
+73 내가 한 일을 다른 친구가 칭찬받던 순간
+축제 무대에 오르기 5분 전. 무엇을 하고 있을까?
+31 긴장한 친구 손을 잡아 준다. 내 마음은 말하기 어렵다.
+25 어제 꼬였던 마이크 선을 다시 정리한다.
+64 지각할까 봐 무대까지 가는 지름길을 찾는다.
+70 깜짝 등장 순서가 무서워 다른 역할로 바꾼다.
+실전훈련구역에서 팀과 떨어졌다. 제일 먼저 하는 일은?
+13 내 위치를 잊지 않도록 하늘에 신호탄을 쏜다.
+40 갑작스러운 소리에 숨을 죽이고 주변을 살핀다.
+02 만일의 상황에 대비해 높은 곳에 올라간다.
+51 무전에 대고 말하기 어색해서 안내판을 만들어 둔다.
+친구에게 사과하고 싶다. 어떤 방법이 가장 편할까?
+55 실수로 깨뜨린 물건을 똑같이 만들어 준다.
+11 말로 못 한 이야기를 음성 메시지로 몇 번씩 녹음한다.
+34 너무 늦기 전에 친구의 기분부터 살핀다.
+62 방해받을까 걱정돼 둘만 있을 시간을 만든다.
+처음 대련 영상을 돌려본다. 어디에서 일시 정지를 누를까?
+20 갑작스러운 공격에 당황한 순간
+43 동료들의 위치를 확인하지 않았던 순간
+75 같은 실수를 두 번 반복한 순간
+14 한 박자 늦게 반응한 순간
+옥상정원에서 함께 쉬던 친구가 울기 시작한다.
+32 더 상처받을까 걱정돼 조용히 마음을 달래 준다.
+01 무슨 말을 해야 할지 몰라 등을 토닥인다.
+50 갑작스러운 눈물에 당황해 손수건을 꺼낸다.
+63 내 자리가 사라진 것 같아 조금 거리를 둔다.
+구조 실습에서 단 한 장면만 다시 해볼 수 있다면?
+44 신호를 뒤늦게 알아차린 순간
+12 위험할까 봐 경고 방송을 너무 일찍 울린 순간
+05 들것을 놓쳤던 그 순간
+71 지휘를 맡고도 의견을 말하지 못한 순간
+새 장비에 딱 한 가지 기능을 더할 수 있다.
+53 남들에게 가려져도 눈에 띄는 내 전용 깃발
+22 만약을 대비해 주변 잔해를 정리하는 기능
+60 갑작스러운 공격을 잠시 멈추는 기능
+35 지난 실수의 기억을 잠시 흐리게 하는 기능
+반 친구들이 깜짝 생일 파티를 열어줬다. 속으로 드는 생각은?
+30 너무 놀랐는데 표정에 다 드러났을까?
+03 내 생일을 기억해 줬구나. 다들 안아주고 싶다.
+24 케이크를 늦게 자르면 녹을 텐데, 온도를 낮춰야겠다.
+41 고맙다는 말 대신 내 마음이 전해졌으면 좋겠다.
+학기 말, 모로 교수가 딱 한 가지를 고쳐 주겠다고 한다.
+65 돌이킬 수 없는 선택을 한 번만 되돌리고 싶다.
+74 남들보다 늦게 배우는 내 속도를 바꾸고 싶다.
+23 아무도 안 보는 곳에서 해온 일에 내 흔적을 남기고 싶다.
+72 모든 경우의 수를 따지느라 밤새는 버릇을 고치고 싶다.`.split('\n').reduce((qs,s)=>{if(/^\d\d /.test(s))qs.at(-1).choices.push([+s[0],+s[1],s.slice(3)]);else qs.push({title:s,choices:[]});return qs},[])
+const results=`과잉 반사|놀라는 순간 근육이 폭발적으로 가속해 공격을 피한다.|긴장이 풀리면 무릎에 힘이 빠진다.
+무언의 악력|입 밖으로 내지 못한 말이 쌓일수록 손아귀 힘이 강해진다.|힘을 푼 뒤엔 손가락을 펴기 어렵다.
+예비 심장|위험을 예상하면 몸에 산소를 비축해 오래 달리거나 잠수한다.|비축량을 다 쓰면 숨이 가빠진다.
+보호색|주변 색과 질감에 맞춰 피부와 머리카락이 변한다.|원래 색으로 돌아오는 동안 색을 구별하기 어렵다.
+추격 본능|앞서가는 상대와 거리가 벌어질수록 보폭과 속도가 늘어난다.|목표를 지나친 뒤에도 급정거할 수 없다.
+근육 일기|실패한 동작을 근육에 새겨 다음 시도에서 자세를 교정한다.|새 동작을 익힐 때도 이전 자세가 튀어나온다.
+섬광|놀라서 눈을 감으면 몸에서 눈부신 빛이 퍼진다.|다시 눈을 떠도 잠시 잔상이 남는다.
+잔향|삼킨 말이 숨에 실려 압축된 음파로 터져 나온다.|몇 번 연속 쓰면 목소리가 잠긴다.
+경계 신호|불안을 느낀 방향으로만 붉은 빛줄기를 쏴 위험을 알린다.|불안이 가라앉지 않으면 위치가 계속 노출된다.
+별가루|손끝에서 발광 입자를 흩뿌려 어두운 곳에 자신의 경로를 남긴다.|오래 밝힐수록 체온이 떨어진다.
+추진열|뒤처진 거리만큼 발바닥에서 뜨거운 공기를 내뿜어 도약한다.|착지할 때 발에 열이 남아 걷기 힘들다.
+되울림|빗나간 에너지탄의 궤적을 따라 두 번째 파동을 쏜다.|같은 경로를 반복할수록 팔이 저린다.
+급제동|놀란 순간 시야에 들어온 물체 하나의 속도를 낮춘다.|멈춘 물체가 무거울수록 심한 멀미가 난다.
+필담|주변의 잉크를 움직여 말 대신 문장과 화살표를 그린다.|복잡한 문장을 쓰면 혀가 굳어 발음이 꼬인다.
+매듭|걱정이 꼬리를 물 때 주변 실과 끈을 엮어 구조망을 짠다.|매듭이 촘촘해질수록 손끝이 저린다.
+흔적|지나온 길에 남은 먼지를 모아 발자국과 손자국을 선명하게 만든다.|먼지를 오래 다루면 눈물이 멈추지 않는다.
+해동선|손이 닿은 물건의 온도를 유지해 변질이나 해동을 늦춘다.|자신의 체온 조절이 불안정해진다.
+원위치|방금 떨어뜨린 물건을 직전 위치까지 되돌린다.|이미 깨진 부분은 복구되지 않고 손목에 충격이 남는다.
+포커페이스|깜짝 놀랐을 때 주변 사람에게 자신의 표정이 평온하게 보인다.|위험해도 표정으로 도움을 청하기 어렵다.
+말 없는 편지|눈이 마주친 사람에게 짧은 감정 한 조각을 전달한다.|숨기던 감정까지 함께 건너갈 수 있다.
+숨 고르기|주변의 공포를 잠재워 혼란에 빠진 사람들을 진정시킨다.|흡수한 불안이 뒤늦게 몰려온다.
+주목|한 사람의 주의를 잠시 자신에게 고정해 동료를 숨긴다.|시선이 끊기면 심한 공허감에 빠진다.
+느린 박자|대상의 체감 시간을 늘려 판단할 여유를 준다.|효과가 끝나면 대화와 움직임의 박자가 어긋난다.
+흐린 장면|누군가의 괴로운 기억 한 장면을 잠시 흐릿하게 만든다.|자신의 최근 기억도 함께 희미해진다.
+반향 지도|갑작스러운 소리의 반사를 읽어 어두운 공간의 구조를 파악한다.|큰 소리가 겹치면 방향 감각을 잃는다.
+행간|말의 억양에서 상대가 망설인 순간을 감지한다.|여러 사람의 말이 겹치면 두통이 생긴다.
+불길한 예감|몇 초 뒤 닥칠 위험을 피부의 따끔거림으로 감지한다.|사소한 위험에도 경보가 울려 잠들기 어렵다.
+시선의 무게|누가 어느 방향에서 자신을 보고 있는지 느낀다.|인파 속에서는 목과 어깨가 돌처럼 무거워진다.
+한 박자 먼저|상대의 호흡을 읽어 다음 움직임의 시작점을 짚는다.|상대가 박자를 바꾸면 자신의 호흡도 꼬인다.
+오차 검출|한번 실패한 작업에서 이전과 다른 지점을 빛으로 본다.|차이가 많으면 시야가 빛으로 가득 찬다.
+깜짝 쿠션|위험에 놀라는 순간 충격을 흡수하는 공기주머니를 만든다.|잘못 놀라도 발동해 시야를 가린다.
+말풍선|하지 못한 말이 공중에 글자 모양 발판으로 나타난다.|발판을 오래 유지할수록 속마음이 더 많이 드러난다.
+여분|미리 챙기지 못할까 걱정한 도구의 복제품을 하나 만든다.|걱정이 풀리는 순간 도구가 사라진다.
+이정 깃발|자신을 중심으로 멀리서도 보이는 빛의 깃발을 세운다.|깃발이 서 있는 동안 자리를 벗어날 수 없다.
+막차|동료가 지나간 틈에 짧은 다리를 만들어 뒤따라간다.|마지막 사람이 건너면 다리가 무너지고 다리에 힘이 풀린다.
+수선 조각|자신이 망가뜨린 물건에 꼭 맞는 임시 부품을 만든다.|원래 구조를 잊으면 부품이 부스러진다.
+찰나|반사적으로 눈을 감는 동안 근처 물체 하나의 시간을 멈춘다.|눈을 뜨면 심한 안구 통증이 남는다.
+문틈|벽 너머로 소리만 통하는 작은 공간 통로를 연다.|닫은 뒤에도 한동안 반대편의 소리가 들린다.
+대피선|미리 표시한 지점으로 닿아 있는 동료 한 명을 돌려보낸다.|사용 직후 자신은 한동안 움직이지 못한다.
+사각지대|아무도 자신을 보지 않는 순간 가장 가까운 그늘로 이동한다.|이동 직후 시야가 어두워진다.
+한 걸음|눈앞의 목적지까지 남은 공간을 한 걸음 길이로 접는다.|잠시 거리 감각을 잃어 계단도 조심해야 한다.
+취소선|손에 닿은 물체의 위치와 상태를 2초 전으로 되돌린다.|자신은 그 2초 동안의 일을 기억하지 못한다.
+깜짝 교환|예상치 못한 충격을 받으면 손에 쥔 두 물건의 성질이 바뀐다.|어떤 성질이 바뀔지는 선택할 수 없다.
+묵언 계약|스스로 적은 약속을 지키는 동안 관련 기술 하나가 강화된다.|약속을 어기면 그 기술을 하루 동안 쓸 수 없다.
+보험|미리 예상해 적어 둔 사고가 일어나면 피해를 한 번 줄인다.|예상과 다른 사고에는 평소보다 더 크게 지친다.
+엔딩 크레딧|물건에 손을 대면 완성에 기여한 사람들의 이름이 차례로 떠오른다.|명단이 길면 익숙한 사람의 이름도 잠시 떠오르지 않는다.
+뒤늦은 재능|훈련을 마치고 한숨 자면 연습한 기술의 감각이 선명해진다.|충분히 쉬지 못하면 전날 배운 감각까지 흐려진다.
+두 번째 기회|방금 실패한 동작을 한 번 더 시도할 힘을 얻는다.|재시도에 성공해도 두 번의 피로가 한꺼번에 온다.`.split('\n').map((s,k)=>{const [n,d,b]=s.split('|');return [types[Math.floor(k/6)],n,d,b,worries[k%6]]})
+function diagnose(answers){
+ const picks=answers.map((a,i)=>questions[i].choices[a])
+ // Earlier instinctive answers break equal vote counts.
+ function winner(axis){
+  const scores=Array(8).fill(0)
+  picks.forEach((p,i)=>scores[p[axis]]+=1+0.25/(2**i))
+  return scores.indexOf(Math.max(...scores))
+ }
+ return winner(0)*6+winner(1)
+}
+function quiz(i,a){
+ if(i===questions.length){
+ const k=diagnose(a),[t,n,d,b,c]=results[k]
+ beginExam(k)
+ show(`<div class="eyebrow">PRISM · ${t}계</div><h2>${n}</h2><div class="diagnosis"><strong>콤플렉스</strong><p>${c}</p><strong>능력 효과</strong><p>${d}</p><strong>부작용</strong><p>${b}</p></div><small>페르소나 구상을 위한 가상 진단입니다.</small><div class="reportActions"><button class="id" onclick="openReport(${k})">진단서 발급</button><button onclick="student(${k})">이 능력으로 학생증 만들기</button></div><button class="opt" onclick="quiz(0,[])">다시 하기</button>`)
+ return
+ }
+ const {title,choices}=questions[i]
+ show(`<div class="eyebrow">능력 진단　${String(i+1).padStart(2,'0')} / ${questions.length}</div><progress value="${i+1}" max="${questions.length}"></progress><h2 tabindex="-1">${title}</h2>`+choices.map(([,,s],j)=>`<button class="opt answer" onclick="quiz(${i+1},[${[...a,j]}])">${s}</button>`).join('')+(i?`<button class="prev" onclick="quiz(${i-1},[${a.slice(0,-1)}])">‹ 이전 질문</button>`:''))
+ $('article h2').focus({preventScroll:true})
+}
+function student(k,i){
+const record=Number.isInteger(i)?people[i]:null
+const stage=['제어','제어','발현','제어','제어','발현','숙련','제어','숙련','숙련 · 진화','숙련','숙련']
+
+show(`<div class="eyebrow">PRISM ACADEMY</div><h2>모바일 학생증</h2><img id="cardView" alt="학생증 미리보기" style="max-height:none">${record?`<button class="prev" onclick="profile(${i})">인물 정보로 돌아가기</button>`:`장치에서 다운로드가 안 되면 위 이미지를 길게 눌러 저장하세요.<label>이름<input id="nickname" maxlength="14" placeholder="이름"></label><label>능력<input id="skill" maxlength="20" placeholder="미발현" value="${results[k]?.[1]||''}"></label><label>발현 단계<select id="phase">${['잠재','발현','제어','숙련'].map((n,i)=>'<option '+(i===Number(k!=null)?'selected':'')+'>'+n+'</option>').join('')}</select></label><div class="picTools"><label for="photo">사진 선택<input type="file" id="photo" accept="image/*" aria-label="증명사진 선택"></label><button type="button" id="pastePic">사진 붙여넣기</button></div><small id="photoStatus" role="status">사진은 발급 버튼을 누르기 전까지 기기 안에서만 사용됩니다.</small><small>입력한 내용은 창을 닫으면 초기화됩니다. 발급 내역은 이 브라우저에 남습니다.</small>`}<button class="id" id="save">PNG 저장</button>`)
+if(Number.isInteger(k)&&!record){
+ $('#nickname').value=exam.name
+ const reportBtn=document.createElement('button')
+ reportBtn.className='episodeLink';reportBtn.textContent='진단서 보기'
+ reportBtn.onclick=()=>openReport(k,true)
+ $('article').append(reportBtn)
+}
+const canvas=document.createElement("canvas"),c=canvas.getContext("2d");canvas.width=960;canvas.height=590;const view=$("#cardView");let photo
+function draw(){const g=c.createLinearGradient(0,0,960,590);g.addColorStop(0,'#071e45');g.addColorStop(1,'#275ce4');c.fillStyle=g;c.fillRect(0,0,960,590)
+function label(t,x,y,s,col='white',w=550){c.fillStyle=col;c.font='bold '+s+'px sans-serif';c.fillText(t,x,y,w)}
+label('PRISM',52,94,62);label('STUDENT ID',685,87,34,'#ffdc48')
+c.fillStyle='#ffffff22';c.fillRect(54,152,274,342)
+if(photo){let z=Math.min(photo.width/274,photo.height/342)*(record ? 0.85 : 1);c.drawImage(photo,(photo.width-274*z)/2,record?0:(photo.height-342*z)/2,274*z,342*z,54,152,274,342)}else label('△',122,360,135)
+label(record?record[0]:$('#nickname').value.trim()||'이름',382,232,60);label(record?record[2]:'1학년   /   F급 후보생',382,301,32,'#c9ddff');label('ABILITY    ·    '+(record?stage[i]:$('#phase').value),382,407,28,'#ffdc48');label(record?record[4]:$('#skill').value.trim()||'미발현',382,473,42);label('2042    /    PRISM INTERNATIONAL HERO ACADEMY',55,553,23,"#d7ebff",850);view.src=canvas.toDataURL()}
+if(record){
+ const im=new Image()
+ $('#save').disabled=true
+ im.onload=()=>{if(!view.isConnected)return;photo=im;draw();$('#save').disabled=false}
+ im.onerror=()=>{view.alt='학생증 사진을 불러오지 못했습니다.'}
+ im.src=pic(record[0],'00')
+}else{
+ draw();$('article').oninput=draw
+const file=$('#photo'),status=$('#photoStatus')
+let rev=0
+function loadPhoto(f){
+ if(!f)return
+ const current=++rev,im=new Image(),url=URL.createObjectURL(f)
+ exam.loading=true;exam.resetIssue?.();status.textContent='사진 불러오는 중…'
+ im.onload=()=>{URL.revokeObjectURL(url);if(current!==rev||!view.isConnected)return;exam.loading=false;try{exam.portrait=cropPortrait(im);photo=im;draw();status.textContent='사진을 적용했어요. 크랙에 쓰려면 아래에서 발급하세요.'}catch(err){status.textContent=err.message}exam.resetIssue?.()}
+ im.onerror=()=>{URL.revokeObjectURL(url);if(current===rev&&view.isConnected){exam.loading=false;exam.resetIssue?.()}if(current===rev)status.textContent='사진을 읽지 못했어요. JPG나 PNG로 다시 선택해 주세요.'}
+ im.src=url
+}
+file.onchange=()=>{const f=file.files?.[0];file.value='';loadPhoto(f)}
+file.onclick=()=>{status.textContent='선택창이 열리지 않으면 Chrome이나 Safari에서 이 페이지를 열거나 사진을 복사해 붙여 넣어 주세요.'}
+$('#pastePic').onclick=async()=>{
+ try{
+  for(const item of await navigator.clipboard.read()){
+   const mime=item.types.find(t=>t.startsWith('image/'))
+   if(mime){loadPhoto(await item.getType(mime));return}
+  }
+  status.textContent='복사된 사진이 없어요. 갤러리에서 사진을 먼저 복사해 주세요.'
+ }catch{status.textContent='이 브라우저에서는 클립보드를 읽을 수 없어요. 외부 브라우저에서 사진 선택을 눌러 주세요.'}
+}
+$('#pastePic').hidden=!navigator.clipboard?.read
+view.parentElement.onpaste=e=>{const f=e.clipboardData?.files?.[0];if(f?.type.startsWith('image/')){e.preventDefault();loadPhoto(f)}}
+
+}
+if(!record)issuePanel($('article'),k)
+attachCrack($('article'),k,true,false,record?i:null)
+$('#save').onclick=()=>{const a=document.createElement('a');a.download=record?'PRISM-'+record[0].replaceAll(' ','')+'.png':'PRISM-ID.png';a.href=view.src;document.body.append(a);a.click();a.remove()}
+}
+modal.onclose=()=>{$('article').onpaste=null;exam={};modal.classList.remove('underground');$('article').oninput=null;$('article').replaceChildren()}
+
+(()=>{
+ const dock=document.querySelector('#music'),toggle=dock.querySelector('button'),volume=dock.querySelector('input'),title=dock.querySelector('span');
+ const tracks={prism:'첫 등교',origin:'인형의 밤'};
+ const cache=new Map();
+ let ctx,master,current,world=document.body.dataset.world,enabled=true,request=0,started=false;
+ try{enabled=localStorage.prismBgm!=='off';volume.value=localStorage.prismVolume||'48'}catch{}
+ function label(status){
+  const active=!!current&&enabled&&ctx?.state==='running';
+  toggle.setAttribute('aria-pressed',String(active));
+  toggle.setAttribute('aria-label',(active?'배경음악 끄기':'배경음악 켜기')+' · '+tracks[world]);
+  title.textContent=status||(active?tracks[world]:'BGM 꺼짐');
+ }
+ function load(key){
+  if(!cache.has(key))cache.set(key,fetch('audio/'+key+'.mp3').then(r=>{
+   if(!r.ok)throw Error('audio');
+   return r.arrayBuffer()
+  }).then(b=>ctx.decodeAudioData(b)).catch(err=>{cache.delete(key);throw err}));
+  return cache.get(key)
+ }
+ function fade(time,slow=false){
+  request++;
+  if(!current)return;
+  const {node,amp}=current,now=ctx.currentTime;
+  amp.gain.cancelScheduledValues(now);
+  amp.gain.setValueAtTime(amp.gain.value,now);
+  amp.gain.linearRampToValueAtTime(0,now+time);
+  if(slow)node.playbackRate.exponentialRampToValueAtTime(.32,now+time);
+  node.stop(now+time+.03);current=null
+ }
+ async function play(){
+  if(!enabled)return;
+  const id=++request;
+  try{
+   if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.connect(ctx.destination);
+    master.gain.value=volume.value/100;
+    ctx.onstatechange=()=>label()
+   }
+   const resume=ctx.resume();
+   if(current){await resume;label();return}
+   label('준비 중');
+   const [buffer]=await Promise.all([load(world),resume]);
+   if(id!==request||!enabled)return;
+   const node=ctx.createBufferSource(),amp=ctx.createGain();
+   node.buffer=buffer;node.loop=true;node.connect(amp);amp.connect(master);
+   node.onended=()=>{node.disconnect();amp.disconnect()};
+   amp.gain.setValueAtTime(0,ctx.currentTime);
+   amp.gain.linearRampToValueAtTime(1,ctx.currentTime+1.15);
+   node.start();current={node,amp};label()
+  }catch{if(id===request)label('다시 재생')}
+ }
+ toggle.onclick=()=>{
+  if(current&&ctx.state==='running'){enabled=false;fade(.2);label()}
+  else{enabled=true;started=true;play()}
+  try{localStorage.prismBgm=enabled?'on':'off'}catch{}
+ };
+ volume.oninput=()=>{
+  if(master)master.gain.setTargetAtTime(volume.value/100,ctx.currentTime,.03);
+  try{localStorage.prismVolume=volume.value}catch{}
+ };
+ document.addEventListener('click',e=>{
+  if(started||dock.contains(e.target)||!e.isTrusted)return;
+  started=true;play()
+ },true);
+ window.addEventListener('dollfall',()=>{
+  fade(2.2,true);
+  if(ctx&&enabled)load('origin').catch(()=>{})
+ });
+ window.addEventListener('worldchange',e=>{
+  fade(.55);world=e.detail;label();if(started)play()
+ });
+ label()
+})();
+
+#talk{border:1px solid #d8e3f5;background:linear-gradient(120deg,#f7fbff,#eff4ff);border-radius:22px;padding:26px 32px;scroll-margin-top:14px}
+.talkHead,.talkEnd,#post,.remark,.retort,.reportActions{display:flex;align-items:center;gap:12px}
+.talkHead,.talkEnd{justify-content:space-between}
+.talkHead h2{font-size:26px;margin:5px 0 0}
+.talkHead .eyebrow:before{width:8px;height:8px;border-radius:50%;background:#15ad80;box-shadow:0 0 0 4px #d0f4eb}
+.talkHead button,.talkEnd button,.remark button{color:#28539a;font-size:13px;flex-shrink:0;min-height:34px}
+#threads{margin:15px 0;max-height:375px;overflow:auto;overscroll-behavior:contain}
+.thread{border-top:1px solid #dce5f2;padding:12px 0}
+.remark,.retort{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.remark img{width:35px;height:35px;border-radius:50%;object-position:center 20%;flex:none}
+.remark b,.retort b{flex:none;color:#13315c}
+.remark time{margin-left:auto;font-size:12px;color:#64748f;flex:none}
+.retort{margin:4px 0 0 47px;color:#506686;font-size:14px}
+.retort b:before{content:"↳";margin-right:8px;color:#7190bd}
+#post{background:white;border-radius:12px;border:1px solid #cddbfa;padding:5px 6px 5px 16px}
+#post label{font-size:14px;flex:none;color:#315ac6;margin:0}
+#post input{min-width:0;border:0;padding:9px 5px;font-size:16px}
+#post button{border-radius:8px;background:#224ec3;color:white;padding:10px 17px;flex:none;font-size:14px}
+.talkEnd{font-size:13px;color:#576e89;margin-top:8px}
+.reportActions{flex-wrap:wrap;font-size:14px;color:#1d4689;margin-top:10px}
+.reportActions .id{font-size:14px;margin:0}
+.reportFields{padding:28px}
+.reportFields h2{font-size:25px;margin:8px 0 14px}
+.reportGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reportGrid label{font-size:14px;margin:0}
+.reportGrid input{margin-top:6px;font-size:16px}
+#sheet{margin:16px 0;border-radius:3px;box-shadow:0 4px 22px #082b5a1c;border:1px solid #e1e9f4;height:auto}
+#report small{font-size:13px}
+#report .reportActions{justify-content:space-between}
+#report .close{z-index:2}
+@media(max-width:680px){
+ #talk{padding:18px 15px;width:94%}
+ .talkHead h2{font-size:22px}
+ .remark{display:grid;grid-template-columns:auto 1fr auto auto;gap:3px 8px}
+ .remark img{width:27px;height:27px}
+ .remark span{grid-column:1/-1;grid-row:2}
+ .remark b{grid-column:2}
+ .retort{margin:6px 0 0 10px;display:block}.retort b{margin-right:6px}
+ #post{gap:4px;padding-left:8px}#post button{padding:9px 12px}#post label{display:none}
+ .reportFields{padding:24px 14px}.reportActions{gap:8px}
+ .reportActions .id{padding:12px}
+ .talkEnd{font-size:12px}
+}
+#saveSheet:not([href]){opacity:.5;pointer-events:none}#post input{display:block}
+
+.crackLink{margin:18px 0 4px;border:1px solid #bdd1f1;border-radius:14px;color:#17345b;background:#f3f7ff;font-size:14px;text-align:left;line-height:1.6}
+.crackLink summary{cursor:pointer;font-weight:800;color:#174ca9;padding:15px 18px}
+.crackLink>div{padding:0 16px 16px}
+.crackLink p,.crackLink small,.crackLink label{color:#365579;font-size:13px;margin:5px 0 10px;display:block}
+.crackLink textarea,.crackLink input{box-sizing:border-box;width:100%;padding:10px;border-radius:9px;background:white;color:#233954;border:1px solid #bbcee7;font:14px/1.5 sans-serif;overflow-wrap:anywhere}
+.crackLink button.id{width:100%;margin:8px 0;background:#134eb8;color:white;padding:12px;border:0;border-radius:10px;cursor:pointer}
+.crackLink [role=status]{color:#994017}
+.picTools{display:flex;gap:10px;margin:18px 0 8px}
+.picTools label,.picTools #pastePic{position:relative;overflow:hidden;flex:1;min-width:0;margin:0;padding:15px 3px;border:1px solid #9bb4de;border-radius:12px;background:#edf4ff;color:#174990;text-align:center;font:600 15px/1.4 sans-serif;cursor:pointer}
+.picTools label:focus-within{outline:3px solid #2871df}
+.picTools #photo{display:block;position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;pointer-events:auto;touch-action:manipulation;font-size:16px}
+#photoStatus{display:block;color:#35557e;margin:6px 0;line-height:1.5}
+.crackLink select{display:block;margin:6px 0;font-size:16px}
+.issue{margin:18px 0;padding:18px;border:1px solid #bcceee;border-radius:16px;background:linear-gradient(130deg,#f5faff,#ecf3ff);color:#163462;text-align:left}
+.issue b{font-size:17px}.issue p,.issue label{font-size:13px;line-height:1.55;color:#344e74;margin:9px 0}
+.issue label.agree{display:flex;gap:10px;align-items:flex-start;margin:14px 0;cursor:pointer}
+.issue .agree input[type=checkbox]{flex:none;width:20px;height:20px;margin:1px 0;accent-color:#1b57cc}
+.issue button{display:block;width:100%;padding:12px 5px;background:white;color:#1d4992;border:1px solid #bdd0ed;border-radius:10px;cursor:pointer;font-size:14px;font-weight:bold}
+.issue .publish{background:#194fb5;color:#fff;border:none;min-height:46px}
+.issue .remove{color:#9f2644}.issue details{margin:10px 0 0;font-size:14px}.issue summary{cursor:pointer;font-weight:700}
+.issue .notice,.issue .result{color:#17468d;font-weight:600}.issue p:empty{display:none}.issue button:disabled,.crackLink button:disabled{opacity:.6}
+.issue select,.issue input[type=password]{max-width:100%;font-size:16px}
+
+.issue .privacyWarning{padding:12px 14px;border-left:3px solid #c86923;border-radius:5px 10px 10px 5px;background:#fff4e5;color:#70401c;line-height:1.6;word-break:keep-all}
+.issue .privacyWarning strong{display:block;color:#843b12;font-size:14px;margin-bottom:3px}
+.issue .notice,.issue .result{overflow-wrap:anywhere}
+
+let exam={};
+function beginExam(k){exam={k,name:'',nation:''}}
+const formArt=new Image();
+formArt.src='images/moro.png';
+async function openReport(k,fromCard=false){
+ const report=$('#report'),img=$('#sheet'),save=$('#saveSheet'),card=$('#makeCard');
+ if(exam.k!==k)beginExam(k);
+ if(fromCard)exam.name=$('#nickname').value;
+ const [type,skill,effect,cost,worry]=results[k];
+ const phase=fromCard?$('#phase').value:'발현';
+ $('#studentName').value=exam.name;$('#nation').value=exam.nation;
+ card.textContent=fromCard?'학생증으로 돌아가기':'학생증 만들기　→';
+ card.onclick=()=>{report.close();if(!fromCard)student(k)};
+ report.querySelector('.close').onclick=()=>report.close();
+ report.onclick=e=>{if(e.target===report)report.close()};
+ report.showModal();report.scrollTop=0;
+ save.removeAttribute('href');save.download='PRISM-'+skill+'-진단서.png';img.removeAttribute('src');
+ let url='',rev=0;
+ report.onclose=()=>{if(fromCard&&$('#nickname'))$('#nickname').dispatchEvent(new Event('input',{bubbles:true}));rev++;if(url)URL.revokeObjectURL(url);img.removeAttribute('src');save.removeAttribute('href');report.oninput=null};
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ const rows=['성명','국적','콤플렉스','능력명','능력 분류','발현 단계','능력 효과','부작용'];
+ const heights=[76,76,88,76,76,76,122,122];
+ const bottom=216+heights.reduce((a,b)=>a+b);
+ canvas.width=1456;canvas.height=(bottom+233)*2;ctx.scale(2,2);
+ const navy='#18365c';
+ function render(){
+  const vals=[exam.name.trim()||'신입생',exam.nation.trim()||'미기재',worry,skill,type+'계',phase,effect,cost];
+  ctx.fillStyle='white';ctx.fillRect(0,0,728,canvas.height/2);
+  ctx.drawImage(formArt,0,0,728,216,0,0,728,216);
+  ctx.drawImage(formArt,0,764,728,232,0,bottom,728,232);
+  ctx.textBaseline='middle';let y=216;
+  rows.forEach((label,i)=>{
+   const h=heights[i];
+   ctx.fillStyle='#eff4fa';ctx.fillRect(51,y,171,h);
+   ctx.fillStyle=navy;ctx.textAlign='center';ctx.font='bold 26px sans-serif';ctx.fillText(label,136,y+h/2);
+   ctx.fillStyle=i===7?'#993245':'#172943';ctx.textAlign='left';ctx.font=i===3?'bold 28px sans-serif':'24px sans-serif';
+   const lines=[''];
+   for(const word of vals[i].split(' ')){
+    const j=lines.length-1,next=(lines[j]+' '+word).trim();
+    if(lines[j]&&ctx.measureText(next).width>416)lines.push(word);else lines[j]=next
+   }
+   const dy=Math.min(33,(h-10)/lines.length);
+   lines.forEach((line,j)=>ctx.fillText(line,240,y+h/2+(j-(lines.length-1)/2)*dy,418));
+   y+=h;ctx.fillStyle='#bbcadd';ctx.fillRect(51,y-1,626,1)
+  });
+  img.alt=rows.map((r,i)=>r+' '+vals[i]).join(', ');
+  const version=++rev;
+  save.removeAttribute('href');
+  canvas.toBlob(blob=>{
+   if(!report.open||rev!==version)return;
+   if(url)URL.revokeObjectURL(url);
+   url=blob?URL.createObjectURL(blob):'';
+   save.href=img.src=url||canvas.toDataURL('image/png')
+  },'image/png')
+ }
+ report.oninput=e=>{if(e.target.closest(".crackLink"))return;
+  exam.name=$('#studentName').value;exam.nation=$('#nation').value;
+  if(fromCard){$('#nickname').value=exam.name;$('#nickname').dispatchEvent(new Event('input',{bubbles:true}))}
+  if(formArt.naturalWidth)render()
+ };
+ attachCrack(report.querySelector('.reportFields'),k,fromCard,true);
+ try{await formArt.decode();render()}catch{img.alt='양식을 불러오지 못했습니다. 창을 닫고 다시 열어 주세요.'}
+}
+
+;(()=>{
+ const chats=[
+ [5,'혹시 오늘 아침에 나한테 우산 빌려준 사람? 기억이 안 나서…',2,'저요… 근데 그거 노아 씨 우산이에요.'],
+ [1,'학식 돈가스 두 장 더 받는 법 아는 사람',0,'식권 두 장 더 사.'],
+ [3,'축제 보컬 구함. 메인 보컬은 이미 나임.',7,'그럼 구하는 건 관객 아닌가.'],
+ [9,'중앙광장 분수에 훈련용 드론 띄우지 마세요.',10,'제 건 물에 떠 있는 게 아니라 가라앉은 건데요.'],
+ [4,'매점 마지막 딸기우유… 지금 살까요? 조금 더 고민할까요?',1,'어 방금 내가 샀는데. 반 줄까?'],
+ [2,'도서관 소등 전에 안에 사람 있는지 한 번만 더 봐주세요…',9,'오늘부터 순찰할 때 꼭 소리 내서 물어볼게.'],
+ [10,'공방 앞에 의자라고 썼는데 의자가 안 생기네.',7,'의자 옆에 서 있는 저 의사는 뭐야?'],
+ [0,'훈련장에 내 검은 장갑 한 짝 본 사람.',3,'나머지 한 짝 낀 손으로 들고 있던데?'],
+ [8,'옥상정원에 물 주는 당번 누구야? 오늘은 쉬어도 돼!',6,'또 슬픈 영화 보셨군요. 같이 볼까요?'],
+ [5,'오늘 첫 수업 어디야? 공지까지 캡처했는데 못 찾겠어.',4,'노아 씨가 방금 단톡에 올린 사진에 있어요…!'],
+ [11,'대련 상대 구한다. 이번엔 끝까지 버틸 사람으로.',9,'좋아. 지난번에 망가뜨린 벽 수리비부터 내고 와.'],
+ [7,'한도윤 교수님 커피 두고 가셨음. 주인 찾아가세요.',3,'그거 미끼임. 갖다 드리면 과제 걷어오라고 하심.'],
+ [1,'아레나 천장 높이 아는 사람? 급함',9,'김태오. 일단 작아져.'],
+ [6,'학생증 사진 다시 찍으실 분 계세요? 같이 가요.',8,'나! 사진사님이 웃으랬는데 긴장해서 울었어.'],
+ [3,'기숙사 방음 테스트 중인데 옆방 들리면 댓글 부탁.',0,'나 지금 중앙도서관이야. 들려.'],
+ [4,'이번 실습 조 편성표 두 가지 버전 중에 어느 쪽이 진짜죠?',7,'파일명에 최종진짜최종 붙은 쪽.'],
+ [9,'학생회실에 들어온 나비를 밖으로 보내 줄 사람 구합니다.',1,'회장님 방벽이 여섯 겹이라 못 들어가요!!'],
+ [5,'다들 내일 생일 축하해 줘서 고마워!',2,'노아 씨… 오늘이 생일이에요. 생일 축하해요!']
+ ];
+ const box=$('#threads'),pause=$('#freeze'),mine=$('#mine'),input=$('#say');
+ const key='prism.lounge.v1',period=22000;
+ let frozen=null,ownOnly=false,minePosts=[];
+ function restore(){
+  try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))minePosts=data.filter(v=>typeof v?.text==='string'&&Number.isFinite(v.at)).slice(0,20)}catch{}
+ }
+ function save(){
+  try{localStorage.setItem(key,JSON.stringify(minePosts))}catch{$('#talkInfo').textContent='저장 공간을 사용할 수 없어 내 글은 이 창에서만 보여요.'}
+ }
+ function line(who,message,reply=false){
+  const row=document.createElement('div');row.className=reply?'retort':'remark';
+  const name=document.createElement('b'),words=document.createElement('span');
+  name.textContent=who<0?'나 · 새내기':people[who][0];words.textContent=message;
+  if(!reply&&who>=0){
+   const img=new Image();img.src=pic(people[who][0]);img.alt='';img.loading='lazy';row.append(img)
+  }
+  row.append(name,words);return row
+ }
+ function paint(){
+  const now=frozen??Date.now(),slot=Math.floor(now/period),posts=minePosts.slice();
+  if(!ownOnly){
+   for(let j=0;j<3;j++){
+    const [who,text,other,response]=chats[(slot-j)%chats.length];
+    posts.push({who,text,other,response,at:(slot-j)*period})
+   }
+  }
+  box.replaceChildren();
+  if(!posts.length)box.textContent='아직 남긴 글이 없어요.';
+  posts.sort((a,b)=>b.at-a.at).slice(0,ownOnly?20:3).forEach(post=>{
+   const el=document.createElement('div');el.className='thread';
+   const local=minePosts.includes(post),row=line(local?-1:post.who,post.text);
+   const time=document.createElement('time');time.textContent=new Date(post.at).toLocaleTimeString('ko-KR',{hour12:false,hour:'2-digit',minute:'2-digit'});
+   row.append(time);el.append(row);
+   if(local){
+    const del=document.createElement('button');del.textContent='삭제';del.onclick=()=>{minePosts=minePosts.filter(x=>x!==post);save();paint()};row.append(del)
+   }else if(now-post.at>=6000)el.append(line(post.other,post.response,true));
+   else{const typing=document.createElement('div');typing.className='retort';typing.textContent='↳  '+people[post.other][0]+' 님이 답글을 쓰는 중…';el.append(typing)}
+   box.append(el)
+  })
+ }
+ function updatePause(){
+  pause.textContent=frozen===null?'Ⅱ　일시정지':'▷　실시간으로';
+  pause.setAttribute('aria-pressed',String(frozen!==null))
+ }
+ pause.onclick=()=>{frozen=frozen===null?Date.now():null;updatePause();paint()};
+ mine.onclick=()=>{
+  ownOnly=!ownOnly;mine.textContent=ownOnly?'전체 보기':'내 글';
+  pause.hidden=ownOnly;paint()
+ };
+ $('#post').onsubmit=e=>{
+  e.preventDefault();const text=input.value.trim();if(!text){input.focus();return}
+  minePosts.unshift({at:Date.now(),text});minePosts=minePosts.slice(0,20);input.value='';save();paint()
+ };
+ addEventListener('storage',e=>{if(e.key===key){restore();paint()}});
+ restore();paint();
+ let last=0;
+ setInterval(()=>{
+  const now=Date.now(),tick=Math.floor(now/period)*2+Number(now%period>=6000);
+  if(!document.hidden&&!ownOnly&&frozen===null&&last!==tick){last=tick;paint()}
+ },1000)
+})();
+
+*{box-sizing:border-box}
+body{margin:0;background:#080a10;color:#f0f6ff;font-family:Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
+button,a{color:inherit;font:inherit;border:none;background:none;text-decoration:none;cursor:pointer}
+header{position:sticky;top:0;background:#080c15f5;z-index:2}
+.tools{display:flex;align-items:center;justify-content:space-between;height:64px;width:min(94%,1040px);margin:auto;font-weight:600;font-size:15px}
+.episode{font-size:14px;letter-spacing:.08em;color:#b4c7df}
+#music{position:static;box-shadow:none;background:#17243b}
+#music button{border:0;padding:0}
+.meter{height:3px;background:#212939}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#59caff,#a884ff,#ffe1a5);transform-origin:left;transform:scaleX(0)}
+main{width:min(100%,760px);margin:auto;background:#07080d}
+.title,.end{text-align:center;padding:clamp(54px,10vh,110px) 14px;background:radial-gradient(ellipse at 50% 30%,#153565,#07080d 68%)}
+.title img{display:block;width:86px;margin:0 auto 30px;filter:drop-shadow(0 0 24px #83ceff80)}
+small{font:12px Georgia;letter-spacing:.32em;color:#a8defe}
+h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.07em;margin:11px 0}
+p{color:#bccce7;margin:8px 0 34px}
+section a,section button{display:inline-block;margin:5px;padding:13px 18px;border-radius:26px;border:1px solid #7393c469;font-size:14px;font-weight:650}
+section button,.end a:first-of-type{background:#eff6ff;color:#102b51}
+[hidden]{display:none}
+#panels{scroll-margin-top:67px}
+#panels img{display:block;width:100%;height:auto}
+.end{background:radial-gradient(ellipse at 50% 72%,#27131f,#07080d 72%)}
+@media(max-width:590px){.episode{display:none}.tools{height:56px}#panels{scroll-margin-top:59px}}
+.openingQuestion{margin:0;text-align:center;color:#c8cbd8;font-size:clamp(16px,3.2vw,24px);padding:clamp(60px,14vw,130px) 0 30px;background:#07080d}
+
+const panels=document.querySelector('#panels'),meter=document.querySelector('.meter i'),resume=document.querySelector('#resume');
+const key='prism-episode-0';
+let saved=0;
+try{saved=Number(localStorage.getItem(key))}catch{}
+if(saved>.006&&saved<.997){
+ resume.hidden=false;resume.textContent='이어보기 · '+Math.round(saved*100)+'%';
+ resume.onclick=()=>window.scrollTo(0,panels.offsetTop+saved*panels.offsetHeight-innerHeight*.5)
+}
+let pending=false;
+function update(){
+ pending=false;
+ const ratio=Math.min(1,Math.max(0,(scrollY+innerHeight*.5-panels.offsetTop)/panels.offsetHeight));
+ meter.style.transform='scaleX('+ratio+')';
+ if(ratio>0&&scrollY>100){try{localStorage.setItem(key,String(ratio))}catch{}}
+}
+function refresh(){if(!pending){pending=true;requestAnimationFrame(update)}}
+addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);refresh()
+
+function prismCode(k,n,note,field,path){
+ const tag=(k<<2)+['잠재','발현','제어','숙련'].indexOf(note)
+ const data=[n,field,...(path?[path]:[])].join('\0')
+ return btoa(String.fromCharCode(tag,...new TextEncoder().encode(data))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+}
+function cardProfile(k,fromCard,report){
+ const n=$(report?'#studentName':'#nickname').value.trim()||'신입생'
+ const note=fromCard?$('#phase').value:'발현'
+ const [type,skill,effect,cost,worry]=results[k]||[]
+ const a=fromCard?$('#skill').value.trim()||'미발현':skill
+ const both=Number.isInteger(k)&&a===skill
+ const profile=prismCode(both?k:63,n,note,both?exam.nation.trim():a,'')
+ return {n,note,type,skill,effect,cost,worry,a,both,profile}
+}
+function attachCrack(host,k,fromCard,report=false,index=null){
+ host.querySelector('.crackLink')?.remove()
+ const box=document.createElement('details')
+ box.className='crackLink'
+ const person=index!==null, diagnosed=Number.isInteger(k)
+ box.innerHTML='<summary>크랙에 가져가기</summary><div>'+(person?'':'<p>캐릭터 이름을 사용하세요. 링크를 공유하면 이름과 능력, 국적을 코드에서 확인할 수 있어요. 사진 연동은 학생증 화면에서 발급해 주세요.</p><label>기존 공개 GitHub 사진 경로 (선택)<input placeholder="사용자/저장소/사진.png" maxlength="420"></label><label>복사 형식<select><option value="code">연동 코드만</option><option value="profile">설정 + 연동 코드</option><option value="links">이미지 링크</option><option value="full">설정과 이미지 링크</option></select></label>')+'<p role="status"></p><textarea readonly aria-label="크랙 붙여넣기용 문구" rows="3"></textarea><button type="button" class="id"></button><small>크랙 유저 노트에 붙여 넣고 /학생증'+(diagnosed?' 또는 /진단서':'')+'을 입력하세요.</small></div>'
+ host.append(box)
+ const area=box.querySelector('textarea'),btn=box.querySelector('button'),msg=box.querySelector('[role=status]'),photo=box.querySelector('input')
+ if(photo)photo.value=exam.path||''
+ function link(id,obj){return '![](https://prism-id.ahy0813.workers.dev/?'+new URLSearchParams({id,...obj,v:7}).toString()+')'}
+ function refresh(){
+  msg.textContent=''
+  btn.disabled=false
+  btn.textContent='학생증 복사'
+  if(person){area.value='/학생증 요청 시 아래 이미지를 출력한다.\n'+link(String(index+1).padStart(2,'0'),{});return}
+  const {n,note,type,skill,effect,cost,worry,a,both,profile}=cardProfile(k,fromCard,report)
+  photo.parentElement.hidden=!!exam.portrait
+  const p=exam.portrait?'':photo.value.trim().replace(/^https:\/\/raw\.githubusercontent\.com\//,'')
+  if(exam.loading||exam.portrait&&(!exam.active||exam.active.photo!==exam.portrait||exam.active.profile!==profile)){
+   msg.textContent=exam.loading?'사진 처리 중…':'학생증 화면에서 현재 사진과 정보로 코드를 발급해 주세요. 기존 코드의 사진만 바꾸려면 발급 내역을 이용하세요.'
+   area.value='';btn.disabled=true;btn.textContent='발급 후 복사 가능';return
+  }
+  exam.path=photo.value
+  if(p&&!/^[\w-]+\/[\w.-]+\/[\p{L}\p{N} _./-]+\.png$/iu.test(p)){
+   msg.textContent='main 브랜치의 공개 PNG 경로를 입력하거나 비워 주세요.';btn.disabled=true;area.value='';return
+  }
+
+  if(diagnosed&&!both)msg.textContent='능력명이 진단 결과와 달라 학생증만 복사됩니다. 두 문서를 함께 복사하려면 학생증 능력명을 ‘'+skill+'’로 되돌리세요.'
+  const code=exam.portrait?exam.active.code:prismCode(both?k:63,n,note,both?exam.nation.trim():a,p)
+  const root=cardService
+  if(exam.portrait)msg.textContent='사진 연동 완료 · '+(msg.textContent||'관리 키는 공유하지 마세요.')
+  const lines=['/학생증 ![]('+root+'i/'+code+')']
+  if(both)lines.push('/진단서 ![]('+root+'r/'+code+')')
+  const mode=box.querySelector('select').value
+  const info=[n,exam.nation?.trim(),a,note,...(both?[type+'계',worry,effect,cost]:[])].filter(Boolean).join(' / ')
+  area.value=mode==='profile'?info+'\nPRISM='+code:mode==='code'?'PRISM='+code:mode==='full'?info+'\n'+lines.join('\n'):lines.join('\n')
+  btn.textContent=(mode==='profile'?'설정 + 코드':mode==='code'?'연동 코드':both?'학생증 + 진단서':'학생증')+' 복사 · '+area.value.length+'자'
+  box.querySelector('small').textContent=mode==='profile'?'설정과 코드를 유저 노트에 붙여 넣으세요. 스토리에 PRISM 출력 규칙이 필요합니다.':mode==='code'?'스토리에 PRISM 코드 출력 규칙이 있어야 합니다. 캐릭터 설정은 별도로 적어 주세요.':'유저 노트에 붙여 넣으세요. 이미지 링크만으로는 AI가 능력 설정을 읽지 못할 수 있어요.'
+
+ }
+ box.updateCode=refresh
+ box.ontoggle=()=>{if(box.open){if(photo)photo.value=exam.path||"";refresh()}}
+ box.oninput=()=>{if(photo)exam.path=photo.value};box.onchange=refresh
+ const container=report?$('#report'):host
+ const old=container.oninput
+ container.oninput=e=>{if(!box.contains(e.target))old?.call(container,e);if(box.open){if(photo)photo.value=exam.path||"";refresh()}}
+ btn.onclick=async()=>{
+  refresh();if(btn.disabled)return
+  try{await navigator.clipboard.writeText(area.value);msg.textContent='복사했어요. 크랙 유저 노트에 붙여 넣어 주세요.'}
+  catch{area.focus();area.select();msg.textContent='선택된 문구를 직접 복사해 주세요.'}
+ }
+ refresh()
+}
+
+#stage{position:fixed;inset:0;border-radius:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;margin:0;color:white;background:transparent;isolation:isolate}
+#stage[open]{display:grid;place-items:center}
+#stage::backdrop{background:transparent}
+#stage button:focus-visible{outline:2px solid #83dbff;outline-offset:4px}
+.skip{position:absolute;right:4%;top:3%;z-index:5;border-radius:32px;font-size:13px;letter-spacing:.04em;padding:11px 17px;border:1px solid #fff5;background:#08132b70;color:white}
+.grounds,.dawn,.shine,.storm,.words{position:absolute;inset:0}
+.grounds{background:linear-gradient(#21488438,#08265482),url(images/plaza.webp) center/cover;filter:blur(14px);transform:scale(1.16)}
+.dawn{z-index:1;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 43%,#255287,#0c2246 37%,#030b20 82%);font:clamp(32px,6vmin,62px) Georgia,serif;letter-spacing:.32em;text-indent:.32em;animation:dissolve .85s 2.15s both}
+.dawn small{font:10px Arial;letter-spacing:.23em;margin-top:1rem;color:#bce8ff}
+.orbit{position:relative;width:min(55vw,38dvh,330px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px solid #afffff40;margin-bottom:5dvh;animation:ignite 2.65s both}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:6%;border:1px dashed #acf8;border-radius:50%;transform:rotate(45deg)}
+.orbit:after{inset:17%;border-radius:0;border:1px solid #fff5;box-shadow:0 0 60px #93ecff55}
+.orbit img{width:91%;filter:drop-shadow(0 0 18px #6ff)}
+@keyframes ignite{0%{opacity:.08;transform:scale(.62) rotate(-24deg)}73%{filter:brightness(1.12);box-shadow:0 0 100px #57dfff77}100%{transform:scale(1.23);filter:brightness(2);box-shadow:0 0 160px 55px #95faff88}}
+@keyframes dissolve{to{opacity:0}}
+.flight{z-index:2;width:min(88vw,55dvh,480px);aspect-ratio: .71;container-type:inline-size;perspective:1250px;margin-top:4dvh}
+.letter{display:flex;align-items:center;flex-direction:column;width:100%;height:100%;position:relative;background:linear-gradient(115deg,#fffdf8,#faf4e6 56%,#fffcf3);color:#152d55;box-shadow:0 30px 65px #04133169,0 3px #dbcdb1;font-family:"Batang","AppleMyungjo",serif;text-align:center;font-weight:700}
+#stage .letter:hover{opacity:1}
+.rim{position:absolute;inset:3cqw;border:1px solid #bd9858;outline:1px solid #d2b888;outline-offset:-1.3cqw}
+.rim:before,.rim:after{content:"◆";position:absolute;top:-2cqw;color:#ad8948;background:#fffbf1;font-size:3cqw}
+.rim:before{left:-1cqw}.rim:after{right:-1cqw}
+.serial{font:2.35cqw Arial;letter-spacing:.25em;color:#94713e;margin:10cqw 0 4cqw}
+.letter img{width:16%;filter:drop-shadow(0 1px 2px #25469744)}
+.school{font-size:3cqw;letter-spacing:.14em;margin:3cqw 0 6cqw}
+.letter strong{font-size:8cqw;letter-spacing:.15em;text-indent:.15em}
+.divider{font-size:4cqw;color:#ad8948;margin:3cqw 0}
+.divider:before,.divider:after{content:"";display:inline-block;width:19cqw;height:1px;background:#c2a570;vertical-align:middle;margin:0 3cqw}
+.copy{font:4.1cqw/1.9 serif}.motto{font-size:3.2cqw;color:#927042;margin:5cqw 0}
+.seal{font:11cqw/15cqw Georgia;color:#f6d891;width:15cqw;border-radius:50%;background:radial-gradient(#386391,#112e5d);outline:1px solid #e6c685;outline-offset:-1.2cqw;box-shadow:0 2px 4px #13295666}
+.turn{position:absolute;bottom:8cqw;right:16cqw;font:600 3.1cqw system-ui}
+.letter:after{content:"";position:absolute;right:0;bottom:0;width:14cqw;height:14cqw;background:linear-gradient(135deg,#fae9c8,#d7bc8e 49%,transparent 50%);filter:drop-shadow(-3px -3px 4px #69461c44);animation:fold 1.8s ease-in-out infinite alternate;transform-origin:bottom right}
+@keyframes fold{to{transform:scale(.76)}}
+#again{font-size:12px}
+.directory-title .momo{width:68px;height:76px;background:none;transform:rotate(9deg)}
+.momo img{width:100%;filter:drop-shadow(1px 4px 3px #50375130)}
+.directory-title .momo:hover{opacity:1;transform:translateY(-6px) rotate(-11deg)}
+.storm img{position:absolute;left:0;top:0;filter:drop-shadow(0 5px 4px #2d101755)}
+.storm{animation:dissolve .8s 2.1s both}
+#stage.night{animation:blackout 2s both}
+@keyframes blackout{0%{background:transparent}100%{background:#090609}}
+.words{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Batang,serif;background:radial-gradient(ellipse at 50% 100%,#65112866,transparent 65%),linear-gradient(130deg,#050408,#160910);animation:appear 1s 2s both}
+.words b{font-size:clamp(25px,6vw,54px);animation:appear 1.2s 2.55s both}
+.words span{font-size:clamp(16px,4.5vw,28px);line-height:2;color:#ead8d8;margin:2em 0;animation:appear 1s 4s both}
+.words small{color:#ed8e98;letter-spacing:.5em;animation:appear 1s 5s both}
+.words small:before{content:"";display:block;margin:0 auto 24px;width:1px;height:46px;background:#b23d53}
+@keyframes appear{from{opacity:0;filter:blur(6px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+dialog.underground{background:linear-gradient(145deg,#2a101b,#0d0a10 60%);color:#fff3ef;outline:1px solid #863747;border-radius:6px;animation:appear .55s both}
+.underground::backdrop{background:#090609f7}
+.underground .close{color:white;background:#442431;z-index:2}
+.underground .eyebrow,.underground small{color:#ff9baa}
+.underground h2{font-family:Georgia,serif;letter-spacing:.09em}
+.underground .complex,.underground p{color:#e2ccd5;background:none}
+.underground .id,.underground .switch button[aria-pressed=true]{background:#923049;color:white}
+.underground .switch button{color:#241120}
+#intro:focus{outline:none}
+@media(max-width:590px){.directory-title .momo{width:54px;height:62px}.skip{top:1.2%;padding:8px 14px}}
+@media(max-height:500px){.flight{z-index:2;width:min(80vw,62dvh)}.skip{right:1%}}
+@media(prefers-reduced-motion:reduce){#stage *,#stage.night,dialog.underground{animation:none!important}.dawn,.storm{display:none!important}#stage.night{background:black}}
+#stage.spring,#stage.spring::backdrop{background:#071933;inset:0;width:100vw;max-width:none;height:100%;max-height:none}
+#stage.spring{height:100dvh}
+.spring .grounds{inset:-40px}
+.spring .dawn{inset:-2px}
+.sheet{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.strip{position:absolute;top:0;left:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.strip .face,.reverse{position:absolute;top:0;height:100%;backface-visibility:hidden;box-shadow:none}
+.strip .face{width:100cqw;clip-path:none}
+.strip{overflow:visible}
+.strip .face:before,.reverse:before{content:"";position:absolute;inset:0;background:rgba(49,34,27,var(--shade));z-index:3}
+.reverse{inset:0;transform:rotateY(180deg);background:linear-gradient(#fffaef,#f2e5c9);clip-path:none;border-block:1px solid #e2cfab}
+.strip .letter:after{animation:none}
+.turning .grounds{animation:frost .95s ease both}
+@keyframes frost{to{filter:blur(48px);transform:scale(1.32);opacity:.52}}
+.shine{z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 60% 45%,#fff 10%,#e1f6ff 58%,#eeeaff)}
+.turning .shine{animation:light .78s .59s ease-in both}
+@keyframes light{to{opacity:1}}
+#stage.spring.unveil,#stage.spring.unveil::backdrop{animation:dissolve .5s ease-in-out both}
+.turning .skip{visibility:hidden}
+
+body:has(#stage.spring[open]) #people{opacity:0}
+@media(prefers-reduced-motion:no-preference){#people{transition:opacity .36s}}
+body[data-world=origin]{background:#100c10}
+body[data-world=origin]>:is(header,#top,footer){display:none}
+#origin{
+ min-height:100dvh;color:#fff1e8;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 0%,#5a192860,transparent 58%),radial-gradient(ellipse at 0% 90%,#43122050,transparent 53%),#100c10
+}
+#origin:before,#origin:after{
+ content:"";position:absolute;inset:-30%;z-index:-1;
+ background:repeating-linear-gradient(116deg,transparent 0 140px,#cf3b511c 141px,transparent 142px 335px);
+ transform:rotate(-13deg)
+}
+#origin:after{transform:scaleX(-1) rotate(10deg)}
+.vault{width:min(90%,1100px);margin:auto;padding:24px 0 60px;text-align:center}
+.vaultNav{display:flex;align-items:center;justify-content:space-between;color:#d8949c;letter-spacing:.12em;font-size:12px}
+.vaultNav button{border:1px solid #a85a6366;border-radius:24px;color:#ffe2dd;padding:10px 18px;font-size:14px;font-weight:500}
+.originMark{margin:16px auto 12px;border:1px solid #ef697e;position:relative;width:42px;height:42px;transform:rotate(45deg);box-shadow:0 0 30px #ff355344}
+.originMark:before,.originMark:after,.originMark i{content:"";position:absolute;inset:4px;border:1px solid #ed8c90;border-radius:50%}
+.originMark:after{inset:13px;background:#fc9e95;box-shadow:0 0 15px #ff475d}
+.originMark i{inset:-26px 19px;border:0;background:#e7637799;transform:rotate(-45deg)}
+#originTitle{font:clamp(40px,6vw,72px)/1.1 Georgia,serif;letter-spacing:.21em;text-indent:.21em;margin:24px 0 0;outline:none}
+.vault>p{font:16px/1.6 Batang,serif;color:#e3b9bd;margin:12px 0 32px}
+#origin .villains{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);counter-reset:record}
+#origin .villains button{
+ position:relative;counter-increment:record;align-self:stretch;
+ background:linear-gradient(125deg,#2e1a21,#191318);border:1px solid #5a333c;border-radius:5px;
+ padding:0 0 18px;overflow:hidden;transition:transform .24s,border-color .24s
+}
+#origin .villains img{object-fit:contain;aspect-ratio:1050/718;border-radius:0;background:#191015;filter:saturate(.82)}
+#origin .villains button:after{content:counter(record,decimal-leading-zero);position:absolute;bottom:18px;right:18px;font:italic 25px Georgia;color:#b87482}
+#origin .villains strong,#origin .villains small{margin-inline:18px}
+#origin .villains strong{font-size:20px;font-weight:600}
+#origin .villains small{color:#eda6ae;font-size:14px}
+#origin .villains button:hover{transform:translateY(-4px);border-color:#f08c9c;opacity:1}
+#origin .villains button:hover img{filter:none}
+dialog.underground .scene{background:#130b10}
+dialog.underground .eyebrow:before{background:#cf5062}
+dialog.underground .switch{background:#ecdde0}
+dialog article img.scene{object-fit:contain;height:auto;max-height:36dvh}
+@media(max-width:740px){
+ #origin .villains{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vaultNav{font-size:10px}.vaultNav button{font-size:12px;padding:9px 12px}
+ .originMark{margin-top:32px}
+ #origin .villains strong,#origin .villains small{margin-inline:10px}
+ #origin .villains strong{font-size:16px}#origin .villains small{font-size:12px}
+ #origin .villains button:after{display:none}
+}
+@media(prefers-reduced-motion:no-preference){#origin:not([hidden]) .vault{animation:appear .7s both}}
+
+const stage=$('#stage'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function present(mode,html,finish){
+ stage.className=mode;
+ stage.setAttribute('aria-label',mode==='spring'?'프리즘 입학 허가서':'유시헌의 메시지');
+ stage.innerHTML=html+'<button class="skip">건너뛰기　›</button>';
+ let timer,done=false;
+ function exit(){
+  if(done)return;
+  done=true;clearTimeout(timer);stage.close();stage.replaceChildren();finish()
+ }
+ stage.oncancel=e=>{e.preventDefault();exit()};
+ stage.querySelector('.skip').onclick=exit;
+ stage.showModal();
+ return ms=>{clearTimeout(timer);if(!ms)exit();else timer=setTimeout(exit,ms)}
+}
+function showFirstBanner(){
+ if(location.hash && location.hash!=='#top')history.replaceState(history.state,'','#top');
+ if(idx!==0)slide(0);
+ window.scrollTo({top:0,left:0,behavior:'instant'})
+}
+function welcome(){
+ const end=present('spring',`
+ <div class="grounds"></div>
+ <div class="dawn"><div class="orbit"><img alt="" src="star.svg"></div><div>PRISM</div><small>INTERNATIONAL HERO ACADEMY</small></div>
+ <div class="flight"><button class="letter" aria-label="입학 허가서 넘기고 첫 배너 보기">
+ <span class="rim"></span><span class="serial">PRISM　 /　 ADMISSIONS　 2042</span>
+ <img alt="" src="star.svg"><span class="school">프리즘 국제 히어로 아카데미</span>
+ <strong>입학 허가서</strong><span class="divider">✦</span>
+ <span class="copy">귀하의 2042학년도<br>프리즘 국제 히어로 아카데미<br>입학을 허가합니다.</span>
+ <span class="motto">결점을 가능성으로, 가능성을 미래로.</span>
+ <span class="seal">✴</span>
+ <span class="turn">페이지 넘기기　↗</span></button></div><div class="shine"></div>`,()=>{
+ const target=$('#top');target.tabIndex=-1;target.focus({preventScroll:true});
+ showFirstBanner()
+ });
+ const paper=stage.querySelector('.letter');
+ if(!reduce.matches){
+  paper.disabled=true;
+  paper.style.visibility='hidden';
+  const dawn=stage.querySelector('.dawn');
+  dawn.onanimationstart=e=>{
+   if(e.animationName!=='dissolve')return;
+   bendPaper(paper,false,()=>{
+    paper.style.visibility='';paper.disabled=false;
+    paper.focus({preventScroll:true})
+   })
+  }
+ }
+ paper.onclick=()=>{
+  if(reduce.matches)return end();
+  paper.disabled=true;
+  stage.classList.add('turning');
+  // Position the destination behind the opaque scene before revealing it.
+  showFirstBanner();
+  bendPaper(paper,true,()=>{
+   stage.classList.add('unveil');
+   end(520)
+  });
+ };
+}
+// Integrate the tangent along the sheet so its surface length stays constant.
+function bendPaper(paper,turn,complete){
+ const plane=document.createElement('div'),count=52;
+ plane.className='sheet';plane.setAttribute('aria-hidden','true');plane.inert=true;
+ const strips=[];
+ for(let i=0;i<count;i++){
+  const strip=document.createElement('div'),front=document.createElement('div');
+  strip.className='strip';front.className='letter face';
+  front.innerHTML=paper.innerHTML;
+  front.style.left=(-100*i/count)+'cqw';
+  front.style.clipPath='inset(0 calc('+((count-i-1)*100/count)+'cqw - 1.1px) 0 '+(i*100/count)+'cqw)';
+  strip.append(front);
+  if(turn){
+   const back=document.createElement('div');
+   back.className='reverse';
+   strip.append(back)
+  }
+  plane.append(strip);strips.push(strip)
+ }
+ paper.parentElement.append(plane);paper.style.visibility='hidden';
+ const start=performance.now(),duration=turn?1370:2550;
+ const smooth=t=>t*t*(3-2*t),pi=Math.PI;
+ function draw(now){
+  if(!plane.isConnected)return;
+  const t=Math.min(1,Math.max(0,(now-start)/duration)),u=1-t;
+  const w=plane.parentElement.getBoundingClientRect().width,step=w/count;
+  let x=0,z=0;
+  const air=u*u*(1+1.7*t);
+  const lift=s=>turn ? -w*.055*Math.sin(pi*t)*s*s : w*air*(.034*Math.sin(pi*(2.35*s-4.8*t))+.015*Math.cos(pi*(3.4*s+3*t)));
+  if(turn){
+   plane.style.transformOrigin='0% 50%';
+   plane.style.transform='rotateZ('+(-4*Math.sin(pi*t))+'deg) translateX('+(-7*smooth(t))+'%)';
+   plane.style.opacity=1-smooth(Math.max(0,(t-.75)*4))
+  }else{
+   const swing=Math.sin(3*pi*t),wave=Math.sin(5*pi*t);
+   const dx=77*u**4-32*u*u*Math.sin(2*pi*t);
+   const dy=-56*u**3+13*swing*u;
+   plane.style.transform='translate3d('+dx+'vw,'+dy+'vh,'+(-620*u*u)+'px) rotateZ('+(36*u**3-26*swing*u)+'deg) rotateX('+(u*(23*wave+12))+'deg) rotateY('+(u*14*Math.cos(4*pi*t))+'deg)';
+   plane.style.opacity=Math.min(1,t*5)
+  }
+  for(let i=0;i<count;i++){
+   const s=(i+.5)/count;
+   // Lift the free edge first, then carry the curl towards the binding.
+   const phase=Math.min(1,Math.max(0,(t*1.46-(1-s)*.46)));
+   const a=turn?pi*.986*smooth(phase):air*(.36*Math.sin(pi*(2.75*s-5.2*t))+.13*Math.cos(pi*(4.1*s-3.2*t)));
+   const strip=strips[i];
+   strip.style.width=(step+1.1)+'px';
+   const y=lift(i/count),slope=(lift((i+1)/count)-y)/step;
+   strip.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+(-a)+'rad) skewY('+Math.atan(slope)+'rad)';
+   strip.style.setProperty('--shade',Math.min(.42,Math.abs(Math.sin(a))*(turn ? .24 : .14)));
+   x+=step*Math.cos(a);z+=step*Math.sin(a)
+  }
+  if(t<1)requestAnimationFrame(draw);
+  else{plane.remove();complete()}
+ }
+ draw(start)
+}
+$('#again').onclick=welcome;
+function secret(){
+ window.dispatchEvent(new Event('dollfall'));
+ const end=present('night',`
+ <div class="storm" aria-hidden="true"></div>
+ <div class="words"><b>이상하지 않습니까?</b>
+ <span>당신을 특별하게 만들어 준 그 결점을,<br>어째서 극복해야 하는 걸까요?</span>
+ <small>유시헌</small></div>`,originList);
+ if(!reduce.matches){
+  const storm=$('.storm'),w=innerWidth,h=innerHeight;
+  const unit=Math.max(94,Math.sqrt(w*h/65)),cols=Math.ceil(w/unit),rows=Math.ceil(h/unit)+2;
+  for(let row=0;row<rows;row++)for(let j=0;j<=cols;j++){
+   const doll=new Image();
+   const variant=(j+row)%3;
+   doll.src=['momo.svg','pup.svg','teddy.svg'][variant];
+   const x=j*w/cols,y=h-row*unit*.88;
+   doll.style.width=unit*(1.22+Math.random()*.52)+'px';
+   storm.append(doll);
+   const pose=(px,py,r)=>'translate('+px+'px,'+py+'px) translate(-50%,-50%) rotate('+r+'deg)';
+   const r=Math.random()*230-115;
+   doll.animate([{transform:pose(x+(Math.random()-.5)*w*.32,-unit*1.3,-2*r),easing:'cubic-bezier(.46,0,.86,.55)'},{transform:pose(x,y,r),offset:.78},{transform:pose(x,y-unit*.22,r*.85),offset:.88},{transform:pose(x,y,r*.95)}],{duration:500+520*Math.max(y/h,0),delay:row/rows*1440+Math.random()*260,fill:'both'})
+  }
+ }
+ end(reduce.matches?6200:9000)
+}
+const origin=$('#origin');
+function renderSection(){
+ const dark=location.hash==='#origin';
+ if(modal.open)modal.close();
+ document.body.dataset.world=dark?'origin':'prism';
+ origin.hidden=!dark;
+ const dock=$('#music');
+ if(dark)$('.vaultNav').append(dock);
+ else $('#menu').before(dock);
+ if(dark){
+  if(!origin.querySelector('.villains button'))origin.querySelector('.villains').innerHTML=cards(18,24);
+  window.scrollTo({top:0,behavior:'instant'});
+  origin.querySelector('h1').focus({preventScroll:true})
+ }else{
+  $('.momo').scrollIntoView({block:'center',behavior:'instant'});
+  $('.momo').focus({preventScroll:true})
+ }
+ document.title=dark?'ORIGIN · 폐쇄구역':'PRISM 국제 히어로 아카데미';
+ window.dispatchEvent(new CustomEvent('worldchange',{detail:document.body.dataset.world}))
+}
+function originList(){
+ history.pushState({fromPrism:true},'','#origin');
+ renderSection()
+}
+function leaveOrigin(){
+ if(history.state?.fromPrism)history.back();
+ else{history.replaceState(null,'','#people');renderSection()}
+}
+$('#returnPrism').onclick=leaveOrigin;
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#origin'||!origin.hidden)renderSection()
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!origin.hidden&&!modal.open)leaveOrigin()
+});
+if(location.hash==='#origin')renderSection();
+else if(!location.hash)welcome();
+document.documentElement.classList.remove('arriving');
+
+#music{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;background:#10264bf5;color:#fff;border:1px solid #ffffff40;box-shadow:0 4px 18px #04122c30;border-radius:30px;padding:0 14px;z-index:4}
+#music button{display:flex;align-items:center;gap:8px;font-size:13px;min-height:42px}
+#music input{width:68px;height:30px;accent-color:#80dcff;cursor:pointer;margin:0}
+#music i{display:flex;height:16px;gap:2px;align-items:center}
+#music b{display:block;width:2px;height:5px;background:currentColor;border-radius:2px}
+#music button[aria-pressed=true] b{animation:pulse .85s infinite alternate ease-in-out}
+#music b:nth-child(2){height:15px;animation-delay:-.55s!important}
+#music b:nth-child(3){height:10px;animation-delay:-.32s!important}
+#music b:nth-child(4){animation-delay:-.73s!important}
+@keyframes pulse{from{transform:scaleY(.4)}to{transform:scaleY(1.2)}}
+body[data-world=origin] #music{background:#31141df5;border-color:#b46477}
+body[data-world=origin] #music input{accent-color:#ff96a7}
+body:has(#stage[open]) #music{visibility:hidden}
+footer,.vault{padding-bottom:78px}
+article .switch{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:9px 0 19px}
+article .switch button{font-size:14px;white-space:nowrap;padding:10px 0;margin:0}
+article .enlarge{display:block;position:relative;width:100%;margin:0;cursor:zoom-in}
+article .enlarge:hover{opacity:1}
+.enlarge span{position:absolute;right:9px;bottom:9px;color:#fff;background:#0d1728aa;border-radius:9px;padding:5px 8px;font-size:12px}
+#viewer{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;background:#060914f7;color:white}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:16px}
+#viewer img{width:100%;height:100%;object-fit:contain;border-radius:0;min-height:0}
+#viewer div{display:flex;align-items:center;justify-content:center;gap:20px}
+#viewer button{font-size:25px;width:44px;height:44px;border-radius:50%;background:#fff2}
+#viewer .exit{justify-self:end}
+#viewer output{min-width:145px;text-align:center;font-size:15px}
+@media(max-width:590px){article .switch{grid-template-columns:repeat(3,1fr)}#music{right:10px;bottom:calc(9px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#music b{animation:none!important}}
+
+<!DOCTYPE html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PRISM 국제 히어로 아카데미</title>
+<style>html.arriving{background:#071933}html.arriving body{visibility:hidden}</style>
+<script>if(!location.hash){document.documentElement.classList.add('arriving');window.addEventListener('load',()=>document.documentElement.classList.remove('arriving'),{once:true})}</script>
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="entry.css?v=9"><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="world.css"><link rel="stylesheet" href="v12.css?v=13"><link rel="stylesheet" href="campus.css?v=19"><body data-world="prism"><header><div class="wrap bar"><a class="brand" href="#top"><i></i>PRISM</a><nav><a href="webtoon.html">웹툰</a><a href="#intro">아카데미 소개</a><a href="#world">세계관</a><a href="#people">인물 도감</a><a href="#campus">캠퍼스</a><a href="#guide">플레이 가이드</a></nav><button class="id" onclick="student()">▣　학생증 발급</button><div id="music"><button aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>BGM</span></button><input type="range" aria-label="배경음악 음량" min="0" max="100" value="48"></div><button id="menu" aria-label="메뉴" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></div></header>
+<main id="top">
+<section class="hero"><div class="wrap lead"><div class="tag">PRISM INTERNATIONAL HERO ACADEMY</div><h1></h1><p id="sub"></p><button class="cta" onclick="quiz(0,[])"><span>✦</span> 나의 능력 진단하기</button><div class="slider"><div id="dots"></div><button aria-label="이전" onclick="slide(idx-1)">‹</button><button aria-label="다음" onclick="slide(idx+1)">›</button></div></div></section>
+<section class="tint" id="intro"><div class="wrap block split"><img src="images/plaza.webp" alt="프리즘 중앙광장"><div><div class="eyebrow">ABOUT PRISM</div><h2>프리즘 국제 히어로 아카데미</h2><p>2042년 대한민국. 스스로 결점이라 여기는 것에서 초능력이 발현되는 ‘콤플렉스 신드롬’이 처음 관측된 지 15년, 세계 인구의 약 15%가 능력자가 되었습니다.</p><p>프리즘은 국적과 관계없이 만 19세 이상의 능력자가 모이는 3년제 아카데미입니다. 약 360명의 학생이 능력 제어부터 전투, 구조, 히어로 윤리까지 함께 배웁니다.</p><button class="id" onclick="rules()">등급과 능력 체계</button><a class="episodeLink" href="webtoon.html">웹툰 보기　↗</a><a class="episodeLink" href="#talk">광장 잡담방　↓</a></div></div></section>
+<section class="wrap block" id="world" aria-labelledby="worldTitle">
+ <div class="eyebrow">WORLD ARCHIVE　 /　 2027 — 2042</div>
+ <h2 id="worldTitle">콤플렉스 신드롬</h2>
+ <p class="worldLead">누군가에게는 대수롭지 않은 손떨림이, 다른 누군가에게는 평생 숨기고 싶은 결점일 수 있습니다. 능력이 깨어나는 열쇠는 그 사람이 자신의 결점을 어떻게 받아들이느냐에 있습니다.</p>
+ <h3 class="historyTitle">주요 사건 연표</h3><div class="eras">
+  <div class="eraList">
+   <details open name="era" data-art="first-history" data-alt="손바닥에서 푸른 빛이 터져 나오는 최초 발현">
+    <summary><time datetime="2027">2027</time>세계 각지에서 첫 발현</summary>
+    <p>세계 곳곳에서 설명할 수 없는 현상이 동시에 일어났습니다. 누군가의 손에서 푸른 빛이 터져 나왔고, 방송은 각지에서 벌어진 일을 속보로 전했습니다.</p>
+   </details>
+   <details name="era" data-art="study-history" data-alt="능력 발현의 원인을 조사하는 연구실">
+    <summary><span>발현 초기</span>결점과 능력의 연결고리</summary>
+    <p>연구자들은 발현자들이 오래도록 마음에 품어 온 열등감에 주목했습니다. 자신이 결점으로 여기는 것에서 힘이 깨어나는 현상에 ‘콤플렉스 신드롬’이라는 이름이 붙었습니다.</p>
+   </details>
+   <details name="era" data-art="people/레온바이스20" data-alt="빛을 무기로 만들어 현장에 출동한 히어로 스포트라이트">
+    <summary><span>제도화</span>직업이 된 히어로</summary>
+    <p>능력을 이용한 범죄가 발생하자 진압과 구조를 맡을 사람들이 필요해졌습니다. 대한민국은 히어로를 국가 공인 직업으로 인정하고, 시민을 지킬 능력과 책임감을 함께 평가하기 시작했습니다.</p>
+   </details>
+   <details name="era" data-art="hero" data-alt="벚꽃이 핀 프리즘 아카데미의 봄">
+    <summary><time datetime="2042-03">2042. 03</time>프리즘 입학식</summary>
+    <p>최초 발현으로부터 15년. 전 세계 인구의 약 15%가 능력자인 지금, 프리즘에 새 학기가 시작됩니다. 신입생인 당신의 첫 일정은 입학식 전 능력 적성 검사입니다.</p>
+   </details>
+  </div>
+  <figure class="eraFrame"><img src="images/first-history.webp" alt="손바닥에서 푸른 빛이 터져 나오는 최초 발현"><figcaption>01　 /　 04</figcaption></figure>
+ </div>
+ <div class="phaseBox">
+  <div class="eyebrow">ABILITY DEVELOPMENT</div>
+  <h3>능력은 어떻게 자랄까요?</h3>
+  <p>손떨림에서 시작된 진동 능력을 예로 들어 볼까요?</p>
+  <ol class="phases">
+   <li><b>잠재</b><p>아직 힘이 드러나지 않습니다. 발표를 앞두고 손끝이 떨릴 뿐입니다.</p></li>
+   <li><b>발현</b><p>떨림이 손을 넘어 퍼집니다. 손바닥을 댄 책상 위에서 물컵이 달그락거립니다.</p></li>
+   <li><b>제어</b><p>원할 때 진동을 일으키고 멈춥니다. 컵 속의 물에 작은 파문을 만들 수 있습니다.</p></li>
+   <li><b>숙련</b><p>진동의 세기와 범위를 정밀하게 조절합니다. 책상이 흔들려도 물컵만은 흔들리지 않게 지킵니다.</p></li>
+  </ol>
+  <p class="phaseNote"><b>특수 현상</b> 진화·폭주·공명·변질·소실은 어느 단계에서든 일어날 수 있습니다. 같은 능력도 자신을 바라보는 시선이 달라지면 강해지거나 약해질 수 있습니다.</p>
+ </div>
+</section>
+<section class="wrap block" id="people"><div class="eyebrow">CHARACTERS</div><div class="line"><div class="directory-title"><h2>인물 도감</h2><button class="momo" title="모모를 따라가 볼까?" onclick="secret()" aria-label="모모의 비밀"><img alt="" src="momo.svg"></button></div><div id="filters"></div></div><div id="cards"></div></section>
+<section id="talk" class="wrap" aria-labelledby="talkTitle">
+<div class="talkHead"><div><div class="eyebrow">PRISM TALK</div><h2 id="talkTitle">광장 잡담방</h2></div>
+<button id="freeze" aria-pressed="false">Ⅱ　일시정지</button></div>
+<div id="threads"></div>
+<form id="post"><label for="say">새내기</label><input id="say" autocomplete="off" maxlength="80" aria-label="광장에 한마디 남기기" placeholder="광장에 한마디 남기기" required><button type="submit">등록</button></form>
+<div class="talkEnd"><span id="talkInfo">학생들의 가상 대화예요. 내 글은 이 브라우저에만 저장돼요.</span><button id="mine">내 글</button></div>
+</section>
+<section class="wrap block" id="campus"><div class="eyebrow">CAMPUS TOUR</div><h2>캠퍼스 둘러보기</h2><div id="places"></div></section>
+<section class="tint" id="guide"><div class="wrap block"><div class="eyebrow">PLAY GUIDE</div><h2>플레이 가이드</h2>
+<details open><summary>첫 등교를 어떻게 시작하나요?</summary><p>입학식 날 아침, 신입생은 엘리엇 모로 교수의 능력 적성 검사를 받습니다. 검사가 끝나면 결과서를 챙겨 입학식장으로 이동하세요. 옆자리 동기에게 먼저 말을 걸어 봐도 좋아요.</p></details>
+<details><summary>페르소나에 무엇을 적으면 좋을까요?</summary><p>이름과 나이, 콤플렉스, 능력, 부작용을 정해 보세요. 예를 들어 걱정이 많은 신입생은 위험을 미리 감지하지만 사소한 일에도 경보가 울릴 수 있어요.</p><button class="id" onclick="quiz(0,[])">능력 진단 시작</button></details>
+<details><summary>능력 진단서는 어디서 받나요?</summary><p>능력 진단을 마치고 ‘진단서 발급’을 누르면 모로 교수의 검사 결과서가 열립니다. 성명과 국적을 적고 PNG로 보관하세요. 진단을 거쳐 만든 학생증 화면에서도 다시 열 수 있습니다.</p></details><details><summary>학생증과 플레이 정보가 연동되나요?</summary><p>인물 도감에서는 재학생의 학생증을 볼 수 있어요. 내 학생증은 상단의 학생증 발급 메뉴에서 사진과 능력을 넣어 PNG로 저장할 수 있습니다. 진단 후 ‘크랙에 가져가기’에서 PRISM 연동 코드를 복사해 유저 노트에 붙여 넣으세요. 개인정보 보호를 위해 실제 인물 사진은 올리지 마세요. 사진 선택만으로는 업로드되지 않습니다. 크랙에서 사진을 쓰려면 학생증 화면에서 저장에 동의하고 ‘사진 등록 및 코드 발급’을 눌러 주세요. 발급 내역에서 관리 키를 백업하면 사진을 교체하거나 삭제할 수 있어요. 링크와 코드는 캐릭터 정보를 보여 주므로 공유에 주의하세요.</p></details></div></section>
+</main><footer><div class="wrap bar">CØMPLEX SYNDROME　/　PRISM <button id="again">입학서 다시보기</button></div></footer>
+<main hidden id="origin" aria-labelledby="originTitle">
+ <div class="vault">
+ <div class="vaultNav"><button id="returnPrism">←　프리즘으로 돌아가기</button><span>ZERO　 /　 폐쇄구역</span></div>
+ <div class="originMark" aria-hidden="true"><i></i></div>
+ <h1 id="originTitle" tabindex="-1">ORIGIN</h1>
+ <p>콤플렉스는 인간의 본질입니다.</p>
+ <div class="villains"></div> <section class="manifest" aria-labelledby="originWhy">
+  <div class="redLine" aria-hidden="true">✦</div>
+  <blockquote>“그 결점을 극복하는 순간,<br>당신의 힘이 사라진다면?”<cite>유시헌</cite></blockquote>
+  <div class="beliefs">
+   <div><span>01　 /　 창설 이유</span><h2 id="originWhy">돌아갈 곳이 필요한 사람들</h2>
+    <p>사람들은 능력자가 구한 생명에 박수를 보냈습니다. 그러면서 그 힘을 낳은 결점은 하루빨리 고치라고 했습니다.</p>
+    <p>유시헌은 그 모순에 지친 사람들을 하나둘 받아들였습니다. 누구에게도 자신의 가치를 증명할 필요 없이 서로를 가족이라 부를 수 있는 곳. 그곳이 오리진의 시작이었습니다.</p></div>
+   <div><span>02　 /　 우리의 목표</span><h2>결점을 간직할 자유</h2>
+    <p>오리진은 콤플렉스를 인간의 본질로 봅니다. 결점을 없애야만 온전한 사람이 될 수 있다는 믿음을 무너뜨리는 것이 이들의 목표입니다.</p>
+    <p>프리즘은 결점을 가능성으로 바꾸라고 가르칩니다. 오리진은 그 말 앞에서 한 가지를 더 묻습니다. 아무것도 바꾸고 싶지 않은 사람에게도 선택권이 있습니까?</p></div>
+  </div>
+ </section>
+
+ </div>
+</main>
+<dialog><button class="close" aria-label="닫기" onclick="modal.close()">×</button><article></article></dialog>
+<dialog id="viewer" aria-label="인물 이미지 확대"><button class="exit" aria-label="확대 닫기">×</button><img alt=""><div><button class="left" aria-label="이전 이미지">‹</button><output aria-live="polite"></output><button class="right" aria-label="다음 이미지">›</button></div></dialog>
+
+<script src="audio.js"></script><script src="app.js?v=17"></script><dialog id="stage"></dialog><script src="entry.js?v=18"></script><script src="world.js?v=13"></script><dialog id="report" aria-labelledby="reportTitle"><button class="close" aria-label="진단서 닫기">×</button>
+<div class="reportFields"><div class="eyebrow">PRISM　 /　 MEDICAL CENTER</div><h2 id="reportTitle">능력 진단서</h2>
+<div class="reportGrid"><label>성명<input id="studentName" maxlength="14" placeholder="신입생"></label><label>국적<input id="nation" maxlength="14" placeholder="미기재"></label></div>
+<img id="sheet" alt="검사 결과서 작성 중">
+<small>모바일에서는 이미지를 길게 눌러 저장할 수도 있어요.</small>
+<div class="reportActions"><a class="id" id="saveSheet" download>진단서 PNG 저장</a><button id="makeCard">학생증 만들기　→</button></div>
+</div></dialog>
+<script src="campus.js?v=17"></script><script src="issue.js?v=19"></script><script src="crack.js?v=17"></script></html>
+
+const cardService='https://prism-id.ahy0813.workers.dev/'
+function cropPortrait(img){
+ const c=document.createElement('canvas')
+ c.width=411;c.height=513
+ const g=c.getContext('2d'),z=Math.min(img.width/c.width,img.height/c.height)
+ g.fillStyle='#ddeaff';g.fillRect(0,0,c.width,c.height)
+ g.imageSmoothingQuality='high'
+ g.drawImage(img,(img.width-c.width*z)/2,(img.height-c.height*z)/2,c.width*z,c.height*z,0,0,c.width,c.height)
+ for(const quality of [.9,.8,.65,.48,.3]){
+  const data=c.toDataURL('image/jpeg',quality)
+  if(data.startsWith('data:image/jpeg;base64,')&&data.length<=160000)return data
+ }
+ throw Error('사진을 압축할 수 없어요. 다른 사진을 선택해 주세요.')
+}
+function issuePanel(host,k){
+ const panel=document.createElement('div')
+ panel.className='issue'
+ panel.innerHTML=`<b>크랙용 사진 학생증</b>
+ <p>사진을 선택한 뒤 발급하면 같은 사진으로 학생증과 수배서를 조회할 수 있어요.</p>
+ <p id="portraitPrivacy" class="privacyWarning"><strong>개인정보 보호를 위해 본인이나 타인의 실제 사진은 올리지 마세요.</strong> 사용 권한이 있는 캐릭터 일러스트만 등록해 주세요.</p>
+ <label class="agree"><input type="checkbox" aria-describedby="portraitPrivacy"><span>잘라낸 이미지와 캐릭터 정보가 삭제할 때까지 Cloudflare에 저장되고, 코드를 아는 누구나 조회할 수 있다는 점을 확인하고 동의합니다.</span></label>
+ <button type="button" class="publish">사진 등록 및 코드 발급</button>
+ <p class="notice" role="status"></p>
+ <details class="ownership"><summary>발급 내역 · 사진 교체 · 삭제</summary>
+ <p>이 브라우저에 보관한 관리 키로 기존 사진만 교체하거나 등록 정보를 삭제할 수 있어요. 관리 키는 유저 노트에 넣지 마세요.</p>
+ <select aria-label="발급 내역"></select>
+ <label>관리 키 백업 또는 복원<input type="password" autocomplete="off" placeholder="보관한 관리 키를 붙여 넣으세요"></label>
+ <button type="button" class="backup">관리 키 복사</button>
+ <button type="button" class="copyID">기존 연동 코드 복사</button>
+ <button type="button" class="replace">선택한 사진으로 교체</button>
+ <button type="button" class="remove">등록 정보 삭제</button>
+ <p class="result" role="status"></p></details>`
+ host.querySelector('#photoStatus').after(panel)
+ const el=s=>panel.querySelector(s),notice=el('.notice'),result=el('.result'),list=el('select'),keyBox=el('input[type=password]'),agree=el('input[type=checkbox]')
+ const storeKey='prism.receipts.8'
+ let receipts=[],pending=false,attempt=null
+ try{receipts=JSON.parse(localStorage.getItem(storeKey)||'[]').filter(valid)}catch{}
+ function valid(x){return /^P8[a-f0-9]{24}\.[a-f0-9]{48}$/.test(x)}
+ function save(){
+  try{localStorage.setItem(storeKey,JSON.stringify(receipts));return true}catch{return false}
+ }
+ function populate(){
+  list.replaceChildren(...receipts.map((v,i)=>new Option('PRISM · '+v.split('.')[0]+(i?'':' (최근)'),v.split('.')[0])),new Option('다른 관리 키 입력',''))
+  keyBox.value=receipts[0]||''
+ }
+ populate()
+ list.onchange=()=>{keyBox.value=receipts.find(v=>v.startsWith(list.value+'.'))||'';result.textContent=''}
+ async function copy(secret){
+  if(!valid(keyBox.value.trim())){result.textContent='먼저 발급 내역을 선택하거나 관리 키를 입력하세요.';return}
+  try{await navigator.clipboard.writeText(secret?keyBox.value.trim():'PRISM='+keyBox.value.trim().split('.')[0]);result.textContent=secret?'관리 키를 복사했어요. 개인 메모에 보관하세요.':'연동 코드를 복사했어요.'}
+  catch{if(secret){keyBox.type='text';keyBox.select();keyBox.onblur=()=>keyBox.type='password';result.textContent='선택된 관리 키를 직접 복사하세요.'}else result.textContent='PRISM='+keyBox.value.trim().split('.')[0]}
+ }
+ el('.backup').onclick=()=>copy(true);el('.copyID').onclick=()=>copy(false)
+ const state=exam
+ function signal(){for(const box of host.querySelectorAll('.crackLink'))box.updateCode?.()}
+ state.resetIssue=()=>{agree.checked=false;notice.textContent='';signal()}
+ async function send(op){
+  if(pending)return
+  const fresh=op==='create',msg=fresh?notice:result
+  const photo=state.portrait
+  if(op!=='delete'&&(!photo||state.loading)){msg.textContent='먼저 증명사진을 선택해 주세요.';return}
+  if(op!=='delete'&&!agree.checked){msg.textContent='사진 저장 안내를 확인하고 동의해 주세요.';return}
+  if(location.protocol==='file:'||location.origin==='null'){msg.textContent='파일 미리보기에서는 등록할 수 없어요. 브라우저에서 프리즘 웹사이트의 HTTPS 주소를 열어 주세요.';return}
+  if(navigator.onLine===false){msg.textContent='오프라인 상태예요. 인터넷 연결 후 다시 시도해 주세요.';return}
+  const profile=cardProfile(k,true,false).profile
+  const receipt=keyBox.value.trim()
+  if(!fresh&&!valid(receipt)){msg.textContent='올바른 관리 키를 입력해 주세요.';return}
+  if(!fresh&&!confirm(receipt.split('.')[0]+(op==='delete'?'의 사진과 정보를 삭제할까요? 기존 링크도 사용할 수 없어요.':'의 사진을 바꿀까요? 이름과 능력은 그대로 유지됩니다.')))return
+  if(fresh&&state.active?.profile===profile&&!confirm('새 코드를 추가로 발급할까요? 기존 코드를 유지하려면 취소 후 사진 교체를 이용하세요.'))return
+  if(fresh&&(!attempt||attempt.profile!==profile||attempt.photo!==photo))attempt={profile,photo,key:Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')}
+  const [code,key]=fresh?['',attempt.key]:receipt.split('.')
+  pending=true;msg.textContent='처리 중…'
+  panel.querySelectorAll('button,select,input').forEach(e=>e.disabled=true)
+  try{
+   const res=await fetch(cardService+'api/card',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,code,key,profile:fresh?profile:undefined,photo:op==='delete'?undefined:photo,consent:agree.checked}),signal:AbortSignal.timeout?.(25000)})
+   const data=await res.json().catch(()=>({error:'server'}))
+   if(!res.ok||!/^P8[a-f0-9]{24}$/.test(data.code))throw Error(({binding:'발급 서버에 저장소가 연결되지 않았어요. 운영자가 PRISM_DB 연결을 확인해야 합니다.',database:'저장소에 접근할 수 없어요. 잠시 후에도 같다면 운영자에게 D1 설정 확인을 요청해 주세요.',size:'이미지 전송 크기를 확인할 수 없거나 너무 커요. 다른 이미지로 시도해 주세요.',server:'발급 서버 응답이 올바르지 않아요. 운영자가 Worker 버전을 확인해야 합니다.',limit:'오늘의 발급 한도를 넘었어요.',denied:'관리 키가 다르거나 이미 삭제된 코드예요.',photo:'다른 사진으로 다시 시도해 주세요.'})[data.error]||'등록을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.')
+   if(fresh)attempt=null
+   receipts=receipts.filter(r=>!r.startsWith(data.code+'.'))
+   if(op==='delete'){
+    if(state.active?.code===code)state.active=null
+    msg.textContent='등록 정보를 삭제했어요. 기존 코드로는 조회할 수 없습니다.'
+   }else{
+    receipts.unshift(data.code+'.'+key)
+    if(fresh||state.active?.code===code)state.active={code:data.code,profile:fresh?profile:state.active.profile,photo}
+    msg.textContent=fresh?'발급 완료! 아래에서 연동 코드를 복사하세요. 관리 키도 따로 백업해 두세요.':'사진을 교체했어요. 기존 연동 코드를 그대로 사용하세요.'
+   }
+   populate()
+   if(!save()&&op!=='delete'){el('details').open=true;msg.textContent+=' 브라우저에 저장되지 않아 창을 닫기 전에 관리 키를 꼭 복사해 주세요.'}
+   agree.checked=false
+   if(fresh&&panel.isConnected){const b=host.querySelector('.crackLink');b.open=true;b.scrollIntoView({block:'nearest'})}
+   signal()
+  }catch(err){msg.textContent=err.name==='Error'?err.message:err.name==='TimeoutError'?'서버 응답이 늦어지고 있어요. 같은 화면에서 다시 시도해 주세요.':'사진 발급 서버에 연결할 수 없어요. 운영자가 Worker 버전과 허용 주소를 확인해야 합니다. 현재 주소 '+location.origin}
+  finally{pending=false;panel.querySelectorAll('button,select,input').forEach(e=>e.disabled=false)}
+ }
+ el('.publish').onclick=()=>send('create');el('.replace').onclick=()=>send('replace');el('.remove').onclick=()=>send('delete')
+}
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 184">
+<defs>
+<radialGradient id="fur" cx=".4" cy=".32" r=".7"><stop stop-color="#fffef6"/><stop offset=".68" stop-color="#f6e6d2"/><stop offset="1" stop-color="#cb977f"/></radialGradient>
+<radialGradient id="ear"><stop stop-color="#ec9d98"/><stop offset="1" stop-color="#f6c6bd"/></radialGradient>
+</defs>
+<g stroke="#653f47" stroke-width="3" fill="url(#fur)" stroke-linejoin="round">
+<path d="M37 69C-2 5 43-37 63 59M91 57C97 8 134 3 149 39Q159 74 134 65L121 48 116 70"/>
+<ellipse cx="80" cy="141" rx="39" ry="36"/>
+<ellipse cx="42" cy="131" rx="16" ry="24" transform="rotate(31 42 131)"/><ellipse cx="118" cy="131" rx="16" ry="24" transform="rotate(-31 118 131)"/>
+<ellipse cx="50" cy="162" rx="21" ry="19"/><ellipse cx="110" cy="162" rx="21" ry="19"/>
+<path fill="url(#ear)" stroke="none" d="M43 61Q21 18 35 15T54 58M99 57Q120 1 143 46Q147 70 131 49T111 62"/>
+<rect x="20" y="47" width="120" height="81" rx="45"/>
+</g>
+<g fill="url(#ear)"><ellipse cx="42" cy="102" rx="11" ry="6"/><ellipse cx="118" cy="102" rx="11" ry="6"/><circle cx="50" cy="163" r="10"/><circle cx="110" cy="163" r="10"/></g>
+<path stroke="#b98471" stroke-width="2" stroke-dasharray="4 4" fill="none" d="M80 49Q76 70 80 93M80 110V123M80 143V168"/>
+<g fill="#392936"><circle cx="51" cy="86" r="10"/><circle cx="109" cy="86" r="10"/><path d="M74 95Q80 92 86 95L80 101Z"/></g>
+<path stroke="#f8e6ca" stroke-width="2" d="M46 81l10 10m0-10L46 91M104 81l10 10m0-10-10 10"/>
+<path stroke="#49333b" stroke-width="2" fill="none" d="M71 103q5 5 9-3 4 8 9 3"/>
+<path fill="#bb2944" stroke="#692136" stroke-width="3" d="M80 133Q44 104 57 146L80 137 103 146Q116 104 80 133Z"/><circle cx="80" cy="133" r="8" fill="#eb5460" stroke="#742337" stroke-width="3"/>
+</svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 184">
+<defs>
+<radialGradient id="fur" cx=".4" cy=".32" r=".7"><stop stop-color="#fffdf2"/><stop offset=".68" stop-color="#ffe5bb"/><stop offset="1" stop-color="#d18c59"/></radialGradient>
+<radialGradient id="ear"><stop stop-color="#ec9d98"/><stop offset="1" stop-color="#f6c6bd"/></radialGradient>
+</defs>
+<g stroke="#653f47" stroke-width="3" fill="url(#fur)" stroke-linejoin="round">
+<ellipse cx="80" cy="141" rx="39" ry="36"/>
+<ellipse cx="42" cy="131" rx="16" ry="24" transform="rotate(31 42 131)"/><ellipse cx="118" cy="131" rx="16" ry="24" transform="rotate(-31 118 131)"/>
+<ellipse cx="50" cy="162" rx="21" ry="19"/><ellipse cx="110" cy="162" rx="21" ry="19"/>
+<rect x="20" y="36" width="120" height="92" rx="45"/>
+<ellipse cx="48" cy="79" rx="22" ry="28" fill="#b57147" stroke="none"/>
+ <path fill="#784630" d="M40 42Q27 34 17 49Q-7 93 10 105Q25 116 30 85L34 66Z M120 42Q133 34 143 49Q167 93 150 105Q135 116 130 85L126 66Z"/><ellipse cx="80" cy="100" rx="22" ry="16" stroke="none" fill="#fff0cf"/></g>
+ <g fill="url(#ear)"><ellipse cx="42" cy="102" rx="11" ry="6"/><ellipse cx="118" cy="102" rx="11" ry="6"/><circle cx="50" cy="163" r="10"/><circle cx="110" cy="163" r="10"/></g>
+<path stroke="#b98471" stroke-width="2" stroke-dasharray="4 4" fill="none" d="M80 37Q76 70 80 84M80 110V123M80 143V168"/>
+<g fill="#392936"><circle cx="51" cy="86" r="10"/><circle cx="109" cy="86" r="10"/><path d="M71 93Q80 88 89 93Q80 108 71 93Z"/></g>
+<path stroke="#f8e6ca" stroke-width="2" d="M46 81l10 10m0-10L46 91M104 81l10 10m0-10-10 10"/>
+<path d="M74 104Q80 125 86 104" fill="#ec8287" stroke="#543134" stroke-width="2"/><path stroke="#49333b" stroke-width="2" fill="none" d="M71 103q5 5 9-3 4 8 9 3"/>
+<path fill="#315392" stroke="#233742" stroke-width="3" d="M80 133Q44 104 57 146L80 137 103 146Q116 104 80 133Z"/><circle cx="80" cy="133" r="8" fill="#ffd586" stroke="#20364a" stroke-width="3"/>
+</svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220">
+<g transform="rotate(0)" stroke="#fff" stroke-width=".55"><path fill="#87edff" d="M0 -107L-13 -31 0 -15Z"/><path fill="#4566cf" d="M0 -107L13 -31 0 -15Z"/><path fill="#e2ffff" d="M0 -107L0 -15 4 -39Z"/><path fill="#769ef5" d="M-13 -31L0 0 13 -31 0 -15Z"/></g>
+<g transform="rotate(45)" stroke="#fff" stroke-width=".55"><path fill="#b2ccff" d="M0 -78L-13 -31 0 -15Z"/><path fill="#4566cf" d="M0 -78L13 -31 0 -15Z"/><path fill="#e2ffff" d="M0 -78L0 -15 4 -39Z"/><path fill="#769ef5" d="M-13 -31L0 0 13 -31 0 -15Z"/></g>
+<g transform="rotate(90)" stroke="#fff" stroke-width=".55"><path fill="#ffe9b7" d="M0 -107L-13 -31 0 -15Z"/><path fill="#4566cf" d="M0 -107L13 -31 0 -15Z"/><path fill="#e2ffff" d="M0 -107L0 -15 4 -39Z"/><path fill="#769ef5" d="M-13 -31L0 0 13 -31 0 -15Z"/></g>
+<g transform="rotate(135)" stroke="#fff" stroke-width=".55"><path fill="#ffafcf" d="M0 -78L-13 -31 0 -15Z"/><path fill="#4566cf" d="M0 -78L13 -31 0 -15Z"/><path fill="#e2ffff" d="M0 -78L0 -15 4 -39Z"/><path fill="#769ef5" d="M-13 -31L0 0 13 -31 0 -15Z"/></g>
+<g transform="rotate(180)" stroke="#fff" stroke-width=".55"><path fill="#b799ff" d="M0 -107L-13 -31 0 -15Z"/><path fill="#4566cf" d="M0 -107L13 -31 0 -15Z"/><path fill="#e2ffff" d="M0 -107L0 -15 4 -39Z"/><path fill="#769ef5" d="M-13 -31L0 0 13 -31 0 -15Z"/></g>
+<g transform="rotate(225)" stroke="#fff" stroke-width=".55"><path fill="#809fff" d="M0 -78L-13 -31 0 -15Z"/><path fill="#4566cf" d="M0 -78L13 -31 0 -15Z"/><path fill="#e2ffff" d="M0 -78L0 -15 4 -39Z"/><path fill="#769ef5" d="M-13 -31L0 0 13 -31 0 -15Z"/></g>
+<g transform="rotate(270)" stroke="#fff" stroke-width=".55"><path fill="#7efaff" d="M0 -107L-13 -31 0 -15Z"/><path fill="#4566cf" d="M0 -107L13 -31 0 -15Z"/><path fill="#e2ffff" d="M0 -107L0 -15 4 -39Z"/><path fill="#769ef5" d="M-13 -31L0 0 13 -31 0 -15Z"/></g>
+<g transform="rotate(315)" stroke="#fff" stroke-width=".55"><path fill="#bffff5" d="M0 -78L-13 -31 0 -15Z"/><path fill="#4566cf" d="M0 -78L13 -31 0 -15Z"/><path fill="#e2ffff" d="M0 -78L0 -15 4 -39Z"/><path fill="#769ef5" d="M-13 -31L0 0 13 -31 0 -15Z"/></g>
+<path fill="white" d="M0 -32L5 -6 32 0 5 6 0 32 -5 6 -32 0 -5 -6Z"/></svg>
+
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:#101f40;word-break:keep-all}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{background:none;border:none;padding:0;font-weight:700}button:hover,a:hover{opacity:.8}.wrap{width:min(87%,1280px);margin:auto}.bar,.brand,nav,.line,#filters,.slider,#dots,.cta{display:flex;align-items:center}.bar,.line{justify-content:space-between}header{position:relative;z-index:3}.bar{height:80px}.brand{font:bold italic 29px Arial;letter-spacing:-1px;gap:9px}.brand i{width:42px;height:36px;background:linear-gradient(125deg,#48d1f6 22%,#235de5 45%,#6644e4 70%,#ffcc31 70%);clip-path:polygon(50% 0,100% 100%,60% 100%,50% 80%,70% 80%,50% 38%,25% 80%,45% 80%,55% 100%,0 100%)}nav{gap:clamp(22px,4vw,64px);font-weight:650}.id,.cta{background:#112952;color:white;border-radius:9px;padding:13px 21px;font-size:15px}#menu{display:none}.hero{position:relative;color:white;isolation:isolate;background:var(--art) center 49%/cover;height:clamp(500px,42vw,670px)}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06183bcc, #0b285b89 34%,transparent 70%),linear-gradient(0deg,#071b3d60,transparent 30%)}.lead{height:100%;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:start;padding-bottom:25px}.tag,.eyebrow{font:bold 13px Arial;letter-spacing:2.1px;display:flex;align-items:center;gap:11px}.tag:before,.eyebrow:before{content:'';width:28px;height:3px;background:#ffda47}.eyebrow{color:#245ade}.eyebrow:before{background:#3169ef}h1{font-size:clamp(50px,4.9vw,80px);line-height:1.16;letter-spacing:-.06em;margin:22px 0 0;font-weight:850}h1 em{font-style:normal;color:#ffdb47}#sub{color:white;font-size:18px;margin:18px 0 28px;line-height:1.6}.cta{background:#ffda42;color:#102346;font-size:17px;gap:11px;padding:14px 24px}.cta span{font-size:22px}.slider{position:absolute;bottom:26px;gap:10px}.slider>button{border-radius:50%;border:1px solid #ffffff90;width:34px;height:34px;font:25px/27px Arial}#dots{gap:7px;margin-right:12px}#dots button{width:9px;height:9px;background:#ffffff70;border-radius:8px}#dots .on{width:32px;background:white}.block{padding:64px 0}.line{margin-bottom:28px}h2{font-size:clamp(28px,2.65vw,42px);letter-spacing:-.05em;margin:10px 0 25px}.line h2{margin-bottom:0}#filters{gap:6px;flex-wrap:wrap}#filters button{padding:10px 17px;color:#53617b;border-radius:24px;font-size:15px;background:#f1f4f9}#filters .on{background:#174cce;color:white}#cards,#places{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 21px}#cards button,#places button{text-align:left;overflow:hidden}img{width:100%;object-fit:cover;display:block;border-radius:14px}#cards img{aspect-ratio:1}strong{display:block;margin-top:13px;font-size:20px}small{display:block;color:#56647a;font-size:15px;margin-top:5px;font-weight:500}.tint{background:#f3f6fc}.split{display:grid;grid-template-columns:42% 1fr;gap:6%;align-items:center}p{color:#465770;line-height:1.8}#places{grid-template-columns:repeat(3,1fr)}#places img{aspect-ratio:1.65}details{padding:19px 0;border-bottom:1px solid #d6deeb}summary{font-size:18px;font-weight:700;cursor:pointer}footer{background:#0a1f44;color:white;letter-spacing:2px;font:bold 13px Arial}footer button{font-size:25px}dialog{width:min(92%,550px);border:0;border-radius:20px;padding:0;color:inherit;max-height:90dvh}dialog::backdrop{background:#03132fb8}article{padding:32px}article img{max-height:36vh;object-position:center 28%;margin-bottom:24px}.close{position:absolute;top:10px;right:10px;background:#fff;border-radius:50%;width:38px;height:38px;font-size:25px;box-shadow:0 1px 8px #0002}article h2{font-size:27px}article button{margin:6px 0}label{display:block;margin:12px 0;font-weight:bold}input:not([type=range]),select,.opt{font:inherit;font-weight:500;border:1px solid #ccd6eb;padding:12px;border-radius:9px;width:100%;background:white;color:inherit}.opt:hover{background:#edf3ff}canvas{width:100%;border-radius:14px}body:has(dialog[open]){overflow:hidden}
+@media(max-width:900px){nav{display:none}.open{display:grid;position:absolute;top:100%;background:white;width:100%;left:0;padding:22px 7%}#menu{display:block;font-size:23px;margin-left:16px}header .id{margin-left:auto;padding:10px 13px;font-size:14px}.line{align-items:start;flex-direction:column;gap:17px}#cards{grid-template-columns:repeat(3,1fr)}.split{display:block}.split img{margin-bottom:28px}}
+@media(max-width:650px){.bar{height:66px}.brand{font-size:22px;gap:5px}.brand i{width:31px;height:28px}.hero{height:490px;background-position:65% center}.hero:before{background:linear-gradient(0deg,#041937e6, #102c5580 57%,transparent 100%)}.lead{justify-content:end;padding-bottom:86px}.tag,.eyebrow{font-size:12px;letter-spacing:1px}.tag:before{width:15px}h1{font-size:clamp(35px,9vw,48px);margin-top:15px}#sub{font-size:16px;margin:14px 0 22px}.cta{font-size:16px;padding:11px 18px}.block{padding:40px 0}#filters button{font-size:14px;padding:9px 12px}#cards,#places{grid-template-columns:repeat(2,1fr);gap:22px 12px}.line{margin-bottom:20px}strong{font-size:18px}small{font-size:14px}article{padding:25px 19px}.slider{bottom:24px}footer{letter-spacing:1px}}
+.villains{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.villains img{aspect-ratio:1;margin:0}.villains strong{font-size:16px}article p{word-break:normal}#cards img{object-position:50% 25%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.momo{transition:transform .22s}.momo:hover{transform:translateY(-4px) rotate(-8deg)}}
+.directory-title{display:flex;align-items:center;gap:5px;margin-top:10px}.directory-title h2{margin:0}.momo{width:44px;height:44px;font-size:28px;background:#fff1f6;border-radius:50%;display:grid;place-items:center}
+progress{width:100%;height:7px;display:block;margin:21px 0;accent-color:#255ae1}
+article h2[tabindex]{outline:none;font-size:clamp(21px,4.8vw,26px);line-height:1.4;margin-bottom:14px}
+.answer{text-align:left;line-height:1.5;margin:5px 0;word-break:keep-all}.prev{color:#395584;padding:9px 0}.diagnosis strong{font-size:16px;color:#245ade}.diagnosis p{margin:4px 0 14px;line-height:1.6}
+@media(max-width:650px){.momo{font-size:24px;width:40px;height:40px}.answer{font-size:15px}}
+#cards img,.villains img{aspect-ratio:1.15;object-position:50% 18%;background:#edf2fa}
+#cards button,.villains button{align-self:start;text-align:left;min-width:0}
+article .scene{aspect-ratio:19/13;background:#f2f5fa;object-fit:contain;object-position:center;margin:0}
+.switch{display:flex;gap:4px;border-radius:12px;background:#eff3fb;padding:4px;margin:12px 0 24px}
+.switch button{flex:1;margin:0;padding:11px 0;border-radius:9px;color:#3a5071;font-size:15px}
+.switch [aria-pressed=true]{color:white;background:#174cce}
+.complex{color:#455978}
+#cardView{aspect-ratio:96/59;background:#112952}
+#save:disabled{opacity:.55}
+.prev{margin-right:12px}
+@media(max-width:380px){#filters{flex-wrap:wrap;gap:5px}#filters button{padding:10px}header .id{padding:10px;font-size:14px}}
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 184">
+<defs>
+<radialGradient id="fur" cx=".4" cy=".32" r=".7"><stop stop-color="#ffdb9d"/><stop offset=".68" stop-color="#ca8350"/><stop offset="1" stop-color="#905033"/></radialGradient>
+<radialGradient id="ear"><stop stop-color="#ec9d98"/><stop offset="1" stop-color="#f6c6bd"/></radialGradient>
+</defs>
+<g stroke="#653f47" stroke-width="3" fill="url(#fur)" stroke-linejoin="round">
+<circle cx="34" cy="49" r="25"/><circle cx="126" cy="49" r="25"/>
+ <g fill="#754233" stroke="none"><circle cx="34" cy="49" r="15"/><circle cx="126" cy="49" r="15"/></g><ellipse cx="80" cy="141" rx="39" ry="36"/>
+<ellipse cx="42" cy="131" rx="16" ry="24" transform="rotate(31 42 131)"/><ellipse cx="118" cy="131" rx="16" ry="24" transform="rotate(-31 118 131)"/>
+<ellipse cx="50" cy="162" rx="21" ry="19"/><ellipse cx="110" cy="162" rx="21" ry="19"/>
+<rect x="20" y="36" width="120" height="92" rx="45"/>
+<ellipse cx="80" cy="100" rx="22" ry="16" stroke="none" fill="#fff0cf"/></g>
+ <g fill="url(#ear)"><ellipse cx="42" cy="102" rx="11" ry="6"/><ellipse cx="118" cy="102" rx="11" ry="6"/><circle cx="50" cy="163" r="10"/><circle cx="110" cy="163" r="10"/></g>
+<path stroke="#b98471" stroke-width="2" stroke-dasharray="4 4" fill="none" d="M80 37Q76 70 80 84M80 110V123M80 143V168"/>
+<g fill="#392936"><circle cx="51" cy="86" r="10"/><circle cx="109" cy="86" r="10"/><path d="M71 93Q80 88 89 93Q80 108 71 93Z"/></g>
+<path stroke="#f8e6ca" stroke-width="2" d="M46 81l10 10m0-10L46 91M104 81l10 10m0-10-10 10"/>
+<path stroke="#49333b" stroke-width="2" fill="none" d="M71 103q5 5 9-3 4 8 9 3"/>
+<path fill="#327373" stroke="#233742" stroke-width="3" d="M80 133Q44 104 57 146L80 137 103 146Q116 104 80 133Z"/><circle cx="80" cy="133" r="8" fill="#ffd586" stroke="#20364a" stroke-width="3"/>
+</svg>
+
+header{position:sticky;top:0;background:#fff;box-shadow:0 1px 0 #1e3b6320;z-index:9}
+html{scroll-padding-top:80px}
+header .bar{width:min(94%,1420px);gap:14px}
+header nav{gap:clamp(14px,1.85vw,34px);font-size:15px}
+#music{position:static;flex-shrink:0;box-shadow:none;letter-spacing:0}
+footer{padding-bottom:0}
+.vault{padding-top:0}
+.vaultNav{position:sticky;top:0;z-index:4;padding:16px 0;background:#100c10f5}
+#origin{overflow:clip}
+.episodeLink{display:inline-block;margin:12px 0 0 18px;font-weight:700;color:#174cce;font-size:15px}
+.eraFrame.fullArt{isolation:isolate;aspect-ratio:1050/718}
+.eraFrame.fullArt:before{content:"";position:absolute;inset:-20px;background:var(--photo) center 44%/cover;filter:blur(18px) brightness(.58);z-index:-1}
+.eraFrame.fullArt img{object-fit:contain}
+.eraFrame.fullArt:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10192d45,transparent 29% 71%,#10192d45);pointer-events:none}
+.hero.storySlide{background:linear-gradient(115deg,#071937,#16366b);overflow:hidden;isolation:isolate}
+.hero.storySlide:after{content:"";position:absolute;inset:0 0 0 auto;width:min(72%,1216px);z-index:-2;background:var(--art) center 12%/cover;mask-image:linear-gradient(90deg,transparent,#000 33%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 33%)}
+.hero.storySlide:before{z-index:-1;background:linear-gradient(90deg,#081c3c88,#071f4622 70%,transparent)}
+@media(min-width:1700px){.hero.storySlide:after{right:calc(50% - 850px);mask-image:linear-gradient(90deg,transparent,#000 30% 85%,transparent)}}
+@media(min-width:901px) and (max-width:1080px){header nav{font-size:13px;gap:12px}header .brand{font-size:22px}header .id{font-size:13px;padding:11px}#music input{width:48px}}
+@media(max-width:900px){header .bar{gap:10px}header #menu{margin:0}header nav.open{gap:16px;box-shadow:0 15px 24px #00163325}.vaultNav span{display:none}}
+@media(max-width:650px){
+ html{scroll-padding-top:66px}
+ header .brand{font-size:19px}header .brand i{width:25px;height:23px}
+ header .bar{gap:7px}
+ header .id{font-size:12px;padding:9px 8px}
+ header #music{padding:0 8px;gap:4px}
+ header #music span{display:none}
+ header #music button{padding:0 5px;min-height:36px}
+ header #music input{width:54px}
+ .hero.storySlide:after{width:100%;background-position:center top;background-size:cover;height:76%;mask-image:linear-gradient(#000 40%,transparent);-webkit-mask-image:linear-gradient(#000 40%,transparent)}
+ .hero.storySlide:before{background:linear-gradient(0deg,#071936 7%,#081c3bc9 39%,transparent 74%)}
+ .vaultNav{padding:10px 0}.episodeLink{margin-left:10px;font-size:14px}
+ .eraFrame.fullArt{aspect-ratio:1050/718}
+}
+@media(max-width:370px){header .brand i{display:none}header #music input{width:43px}.vaultNav #music input{width:46px}.vaultNav #music{padding:0 9px}}
+#music input[type="range"]{padding:0;border:0;min-width:0;touch-action:pan-y}
+
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>콤플렉스 신드롬 · 웹툰</title>
+<link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="comic.css?v=13"></head>
+<body data-world="prism">
+<header><div class="tools"><a href="./index.html#intro">‹　프리즘</a><span class="episode">콤플렉스 신드롬　/　웹툰</span><div id="music"><button aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>BGM</span></button><input type="range" aria-label="배경음악 음량" min="0" max="100" value="48"></div></div><div class="meter"><i></i></div></header>
+<main>
+<section class="title"><img src="star.svg" alt=""><small>CØMPLEX SYNDROME</small><h1>콤플렉스 신드롬</h1><p>웹툰</p>
+<button id="resume" hidden>이어보기</button><a href="#panels" id="start">처음부터 읽기　↓</a></section>
+<div id="panels"><p class="openingQuestion">당신의 콤플렉스는 무엇입니까?</p><img width="900" height="2660" src="comic/opening.webp" loading="eager" alt="웹툰 1번째 구간">
+<img width="900" height="3000" src="comic/01.webp" loading="lazy" alt="웹툰 2번째 구간">
+<img width="900" height="3000" src="comic/02.webp" loading="lazy" alt="웹툰 3번째 구간">
+<img width="900" height="3000" src="comic/03.webp" loading="lazy" alt="웹툰 4번째 구간">
+<img width="900" height="3000" src="comic/04.webp" loading="lazy" alt="웹툰 5번째 구간">
+<img width="900" height="3000" src="comic/05.webp" loading="lazy" alt="웹툰 6번째 구간">
+<img width="900" height="3000" src="comic/06.webp" loading="lazy" alt="웹툰 7번째 구간">
+<img width="900" height="3000" src="comic/07.webp" loading="lazy" alt="웹툰 8번째 구간">
+<img width="900" height="3000" src="comic/08.webp" loading="lazy" alt="웹툰 9번째 구간">
+<img width="900" height="3000" src="comic/09.webp" loading="lazy" alt="웹툰 10번째 구간">
+<img width="900" height="3000" src="comic/10.webp" loading="lazy" alt="웹툰 11번째 구간">
+<img width="900" height="3000" src="comic/11.webp" loading="lazy" alt="웹툰 12번째 구간">
+<img width="900" height="3000" src="comic/12.webp" loading="lazy" alt="웹툰 13번째 구간">
+<img width="900" height="3000" src="comic/13.webp" loading="lazy" alt="웹툰 14번째 구간">
+<img width="900" height="3000" src="comic/14.webp" loading="lazy" alt="웹툰 15번째 구간">
+<img width="900" height="400" src="comic/15.webp" loading="lazy" alt="웹툰 16번째 구간">
+<img width="900" height="3000" src="comic/16.webp" loading="lazy" alt="웹툰 17번째 구간">
+<img width="900" height="3000" src="comic/17.webp" loading="lazy" alt="웹툰 18번째 구간">
+<img width="900" height="3000" src="comic/18.webp" loading="lazy" alt="웹툰 19번째 구간">
+<img width="900" height="3000" src="comic/19.webp" loading="lazy" alt="웹툰 20번째 구간">
+<img width="900" height="3000" src="comic/20.webp" loading="lazy" alt="웹툰 21번째 구간">
+<img width="900" height="3000" src="comic/21.webp" loading="lazy" alt="웹툰 22번째 구간">
+<img width="900" height="3000" src="comic/22.webp" loading="lazy" alt="웹툰 23번째 구간">
+<img width="900" height="3000" src="comic/23.webp" loading="lazy" alt="웹툰 24번째 구간">
+<img width="900" height="3000" src="comic/24.webp" loading="lazy" alt="웹툰 25번째 구간">
+<img width="900" height="3000" src="comic/25.webp" loading="lazy" alt="웹툰 26번째 구간">
+<img width="900" height="3000" src="comic/26.webp" loading="lazy" alt="웹툰 27번째 구간">
+<img width="900" height="3000" src="comic/27.webp" loading="lazy" alt="웹툰 28번째 구간">
+<img width="900" height="3000" src="comic/28.webp" loading="lazy" alt="웹툰 29번째 구간">
+<img width="900" height="700" src="comic/ending.webp" loading="lazy" alt="웹툰 30번째 구간"></div>
+<section class="end"><small>END</small><h2>프리즘에서 만나요.</h2><a href="index.html#people">인물 도감으로　→</a><a href="#panels">다시 읽기　↑</a></section>
+</main>
+<script src="audio.js"></script><script src="comic.js"></script></body></html>
+@media(min-width:901px) and (max-width:1150px){nav{gap:20px;font-size:15px}}
+#world{border-bottom:1px solid #dce5f4}
+.worldLead{max-width:765px;font-size:17px}
+.eras{display:grid;grid-template-columns:1fr 1.05fr;gap:6%;align-items:center;margin:38px 0 56px}
+.eraList{position:relative;padding-left:26px}
+.eraList:before{content:"";position:absolute;left:5px;top:32px;bottom:32px;width:1px;background:#b4c7e9}
+.eraList details{border:0;padding:0;position:relative}
+.eraList summary{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:4px;list-style:none;padding:19px 0;line-height:1.5;letter-spacing:-.04em}
+.eraList summary::-webkit-details-marker{display:none}
+.eraList summary:before{content:"";position:absolute;left:-26px;top:27px;width:8px;height:8px;border:2px solid #a4b5d3;background:white;border-radius:50%}
+.eraList summary:after{content:"＋";color:#8294b5;font-weight:400}
+.eraList summary :is(time,span){font:700 14px system-ui;color:#596b8a;letter-spacing:0}
+.eraList [open] summary,.eraList [open] summary :is(time,span){color:#2057cc}
+.eraList [open] summary:before{border-color:#225ee5;background:#225ee5;box-shadow:0 0 0 5px #e5eeff}
+.eraList [open] summary:after{content:"✦";color:#2960ce}
+.eraList p{margin:-6px 5% 10px 96px;font-size:15px}
+.eraFrame{margin:0;border-radius:18px;overflow:hidden;position:relative;background:#091934;aspect-ratio:1.62}
+.eraFrame img{height:100%;border-radius:0}
+.eraFrame figcaption{position:absolute;bottom:15px;right:16px;border-radius:20px;color:white;background:#051433c9;font:600 12px monospace;padding:8px 13px}
+.phaseBox{padding:clamp(22px,4vw,52px);background:linear-gradient(116deg,#0d2148,#173975);color:#fff;border-radius:22px}
+.phaseBox .eyebrow{color:#94defe}.phaseBox .eyebrow:before{background:#94defe}
+.phaseBox h3{margin:12px 0 6px;font-size:clamp(22px,2.1vw,31px);letter-spacing:-.04em}
+.phaseBox p{color:#dce9ff;margin:0;line-height:1.75;font-size:15px}
+.phases{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:phase;gap:0;margin:32px 0;padding:0}
+.phases li{position:relative;counter-increment:phase;padding:22px 20px 0 0;border-top:1px solid #7193c6}
+.phases li:before{content:"";width:10px;height:10px;background:#9de9ff;position:absolute;top:-5px;left:0;transform:rotate(45deg);box-shadow:0 0 12px #5ec9ff}
+.phases li:last-child:before{background:#ffdc76}
+.phases b{display:block;font-size:21px;margin-bottom:9px}
+.phases b:before{content:"0" counter(phase);font:14px monospace;margin-right:10px;color:#9de9ff}
+.phaseNote{border-top:1px solid #ffffff38;padding-top:22px}
+.phaseNote b{color:#ffdf83;margin-right:10px}
+.manifest{padding:64px 0 35px}
+.redLine{display:flex;align-items:center;gap:20px;color:#ff9e9e;justify-content:center}
+.redLine:before,.redLine:after{content:"";height:1px;background:#733747;width:23%}
+.manifest blockquote{font:clamp(22px,3vw,36px)/1.65 Batang,serif;margin:30px 0 50px}
+.manifest cite{display:block;font:14px system-ui;letter-spacing:.45em;color:#ef9299;margin-top:14px}
+.beliefs{display:grid;grid-template-columns:1fr 1fr;gap:7%;text-align:left;max-width:980px;margin:auto}
+.beliefs>div{border-top:1px solid #924853;padding-top:25px}
+.beliefs span{font-size:13px;letter-spacing:.12em;color:#ec9ca7}
+.beliefs h2{font:600 clamp(21px,2vw,28px) Batang,serif;margin:15px 0 20px}
+.beliefs p{color:#dfcbd0;line-height:1.95;margin:12px 0}
+@media(max-width:900px){
+ .eras,.beliefs{grid-template-columns:1fr;gap:24px}
+ .eraFrame{grid-row:1;aspect-ratio:2}
+ .phases{grid-template-columns:1fr 1fr;row-gap:30px}
+}
+@media(max-width:610px){
+ .worldLead{font-size:15px}.eras{margin:22px 0 30px;gap:8px}
+ .eraList summary{grid-template-columns:72px 1fr auto;font-size:16px}
+ .eraList summary :is(time,span){font-size:12px}.eraList p{margin-left:0}
+ .phases{display:block;margin:24px 0 22px 5px}
+ .phases li{border-top:0;border-left:1px solid #7193c6;padding:0 0 21px 18px}
+ .phases li:last-child{border-color:transparent;padding-bottom:0}
+ .phases li:before{top:8px;left:-5px}
+ .phases b{font-size:18px;margin-bottom:4px}
+ .manifest{padding-top:40px}.beliefs p{font-size:15px}
+}
+.historyTitle{font-size:21px;letter-spacing:-.04em;margin:34px 0 0}.eras{margin-top:14px}
+
+(()=>{
+ const eras=[...document.querySelectorAll('.eraList details')];
+ const frame=document.querySelector('.eraFrame'),img=frame.querySelector('img');
+ eras.forEach((item,i)=>{
+  const summary=item.querySelector('summary');
+  summary.addEventListener('click',e=>{if(item.open)e.preventDefault()});
+  item.addEventListener('toggle',()=>{
+   if(!item.open)return;
+   for(const other of eras)if(other!==item)other.open=false;
+   img.src='images/'+item.dataset.art+'.webp';
+   img.alt=item.dataset.alt;
+   frame.classList.toggle('fullArt',i===2);
+   frame.style.setProperty('--photo','url("'+img.src+'")');
+   frame.querySelector('figcaption').textContent='0'+(i+1)+'　 /　 04';
+   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+    img.animate([{opacity:.5,transform:'scale(1.04)'},{opacity:1,transform:'scale(1)'}],{duration:380})
+  })
+ })
+})();
